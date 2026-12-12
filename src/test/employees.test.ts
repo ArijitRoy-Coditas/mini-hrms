@@ -144,7 +144,7 @@ describe('Employee Management API', () => {
 
   describe('GET /api/employees - List employees', () => {
     it('should return paginated employee list for ADMIN', async () => {
-      const allEmployees = Array.from(mockEmployees.values());
+      const allEmployees = Object.values(mockEmployees);
       (mockPool.query as jest.Mock)
         .mockResolvedValueOnce(mockQuery([{ count: allEmployees.length.toString() }]))
         .mockResolvedValueOnce(mockQuery(allEmployees));
@@ -160,7 +160,7 @@ describe('Employee Management API', () => {
     });
 
     it('should allow MANAGER to list employees', async () => {
-      const allEmployees = Array.from(mockEmployees.values());
+      const allEmployees = Object.values(mockEmployees);
       (mockPool.query as jest.Mock)
         .mockResolvedValueOnce(mockQuery([{ count: allEmployees.length.toString() }]))
         .mockResolvedValueOnce(mockQuery(allEmployees));
