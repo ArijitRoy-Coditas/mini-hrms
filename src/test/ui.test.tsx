@@ -169,12 +169,6 @@ describe('Login UI Component', () => {
 
   describe('logout', () => {
     it('should reset to initial state', () => {
-      const modifiedState = {
-        ...initialLoginState,
-        isAuthenticated: true,
-        token: 'token123',
-        user: { id: 1, email: 'test@company.com', role: 'EMPLOYEE' },
-      };
       const state = logout();
       expect(state).toEqual(initialLoginState);
       expect(state.isAuthenticated).toBe(false);
