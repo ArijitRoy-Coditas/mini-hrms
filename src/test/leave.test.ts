@@ -74,7 +74,7 @@ describe('Leave validation logic', () => {
       });
 
       it('should return errors for all missing fields', () => {
-        const errors = validateLeaveApplication({}, employeeId);
+        const errors = validateLeaveApplication({});
         expect(errors.length).toBeGreaterThan(0);
         expect(errors).toContainEqual({
           field: 'type',
