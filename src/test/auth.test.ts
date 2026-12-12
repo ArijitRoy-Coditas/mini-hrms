@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { app } from '../server';
-import { hashPassword, setPool, AuthRequest } from '../auth';
+import { hashPassword, setPool } from '../auth';
 import { Pool } from 'pg';
 
 // Mock database pool for testing without a real PostgreSQL instance

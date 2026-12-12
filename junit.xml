@@ -1,139 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="30" failures="11" errors="0" time="2.897">
-  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T09:45:36" time="1.407" tests="19">
-    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.006">
+<testsuites name="jest tests" tests="19" failures="0" errors="0" time="2.088">
+  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T09:47:00" time="1.373" tests="19">
+    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.005">
     </testcase>
     <testcase classname="Types Employee interface should have correct structure" name="Types Employee interface should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0.001">
+    <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0">
     </testcase>
     <testcase classname="Types Leave types should define valid leave types" name="Types Leave types should define valid leave types" time="0">
     </testcase>
-    <testcase classname="Types Leave status should define valid leave statuses" name="Types Leave status should define valid leave statuses" time="0.003">
+    <testcase classname="Types Leave status should define valid leave statuses" name="Types Leave status should define valid leave statuses" time="0">
     </testcase>
     <testcase classname="Types Create employee request should have correct structure" name="Types Create employee request should have correct structure" time="0">
     </testcase>
     <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0.001">
+    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0">
     </testcase>
     <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0">
     </testcase>
     <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0">
     </testcase>
-    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0.001">
+    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0">
     </testcase>
     <testcase classname="Schema Employees table should have correct columns" name="Schema Employees table should have correct columns" time="0.001">
     </testcase>
     <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0">
+    <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0">
     </testcase>
     <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have managers" name="Schema Seed data should have managers" time="0">
+    <testcase classname="Schema Seed data should have managers" name="Schema Seed data should have managers" time="0.001">
     </testcase>
-    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0.001">
+    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0">
     </testcase>
     <testcase classname="Schema Schema version should be defined" name="Schema Schema version should be defined" time="0">
-    </testcase>
-  </testsuite>
-  <testsuite name="Authentication API" errors="0" failures="11" skipped="0" timestamp="2026-12-12T09:45:36" time="1.838" tests="11">
-    <testcase classname="Authentication API POST /api/login should login successfully with valid credentials" name="Authentication API POST /api/login should login successfully with valid credentials" time="0.003">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-    </testcase>
-    <testcase classname="Authentication API POST /api/login should return 401 for invalid password" name="Authentication API POST /api/login should return 401 for invalid password" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-    </testcase>
-    <testcase classname="Authentication API POST /api/login should return 401 for non-existent user" name="Authentication API POST /api/login should return 401 for non-existent user" time="0.001">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-    </testcase>
-    <testcase classname="Authentication API POST /api/login should return 400 for missing email or password" name="Authentication API POST /api/login should return 400 for missing email or password" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-    </testcase>
-    <testcase classname="Authentication API Role-based access control should allow ADMIN to access admin dashboard" name="Authentication API Role-based access control should allow ADMIN to access admin dashboard" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:91:7)</failure>
-    </testcase>
-    <testcase classname="Authentication API Role-based access control should deny EMPLOYEE access to admin dashboard (403)" name="Authentication API Role-based access control should deny EMPLOYEE access to admin dashboard (403)" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:91:7)</failure>
-    </testcase>
-    <testcase classname="Authentication API Role-based access control should allow ADMIN and MANAGER to access manager dashboard" name="Authentication API Role-based access control should allow ADMIN and MANAGER to access manager dashboard" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:91:7)</failure>
-    </testcase>
-    <testcase classname="Authentication API Role-based access control should deny EMPLOYEE access to manager dashboard (403)" name="Authentication API Role-based access control should deny EMPLOYEE access to manager dashboard (403)" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:91:7)</failure>
-    </testcase>
-    <testcase classname="Authentication API Role-based access control should allow all authenticated roles to access employee profile" name="Authentication API Role-based access control should allow all authenticated roles to access employee profile" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:91:7)</failure>
-    </testcase>
-    <testcase classname="Authentication API Role-based access control should return 401 for missing token" name="Authentication API Role-based access control should return 401 for missing token" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:91:7)</failure>
-    </testcase>
-    <testcase classname="Authentication API Role-based access control should return 401 for invalid token" name="Authentication API Role-based access control should return 401 for invalid token" time="0">
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:15:5)</failure>
-      <failure>error: no PostgreSQL user name specified in startup packet
-    at /home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/node_modules/pg-pool/index.js:45:11
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T2/src/test/auth.test.ts:91:7)</failure>
     </testcase>
   </testsuite>
 </testsuites>
