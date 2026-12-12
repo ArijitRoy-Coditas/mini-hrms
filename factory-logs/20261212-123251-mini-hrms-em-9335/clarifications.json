@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "question": {
+        "question": "What is the exact structure of the employee creation request body (e.g., required vs optional fields, field names, date format)?",
+        "options": [
+          "All fields except manager are required; date format is YYYY-MM-DD",
+          "All fields are required; date format is ISO 8601",
+          "Only name, email, and department are required; others are optional"
+        ],
+        "default": "All fields except manager are required; date format is YYYY-MM-DD"
+      },
+      "id": "Q1",
+      "answer": "All fields except manager are required; date format is YYYY-MM-DD",
+      "by": "operator"
+    },
+    {
+      "question": {
+        "question": "What HTTP status code should be returned for a successful leave approval or rejection (200, 204, or 201)?",
+        "options": [
+          "200 OK with updated leave object in body",
+          "204 No Content",
+          "201 Created with new leave object"
+        ],
+        "default": "200 OK with updated leave object in body"
+      },
+      "id": "Q2",
+      "answer": "200 OK with updated leave object in body",
+      "by": "operator"
+    },
+    {
+      "question": {
+        "question": "How should overlapping leave be detected: by checking if any date in the requested range matches any date in existing leave ranges, or by interval overlap logic?",
+        "options": [
+          "Interval overlap: requested start <= existing end AND requested end >= existing start",
+          "Date-by-date comparison for each day in the requested range",
+          "Only exact date matches are considered overlap"
+        ],
+        "default": "Interval overlap: requested start <= existing end AND requested end >= existing start"
+      },
+      "id": "Q3",
+      "answer": "Interval overlap: requested start <= existing end AND requested end >= existing start",
+      "by": "operator"
+    },
+    {
+      "question": {
+        "question": "What is the exact error message format for validation failures (e.g., single message vs array of errors, field-specific keys)?",
+        "options": [
+          "Single top-level error message string",
+          "Array of field-specific error objects with field and message keys",
+          "Key-value pairs per field with error messages"
+        ],
+        "default": "Array of field-specific error objects with field and message keys"
+      },
+      "id": "Q4",
+      "answer": "Array of field-specific error objects with field and message keys",
+      "by": "operator"
+    }
+  ],
+  "reanalysed": false,
+  "applied": true
+}
