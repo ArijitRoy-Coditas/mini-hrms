@@ -280,6 +280,8 @@ describe('Employee Management API', () => {
 
       // Check email uniqueness
       (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([]));
+      // Check manager exists
+      (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([{ id: 2 }]));
       // Insert and return
       (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([{
         id: 5,
