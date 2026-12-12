@@ -165,6 +165,53 @@ export const LEAVE_REQUESTS_TABLE = {
   ],
 };
 
+// Leave balances table: tracks leave balances per employee per leave type
+export const LEAVE_BALANCES_TABLE = {
+  name: TABLES.LEAVE_BALANCES,
+  columns: [
+    {
+      name: 'id',
+      type: 'SERIAL',
+      constraints: { primaryKey: true, notNull: true },
+    },
+    {
+      name: 'employee_id',
+      type: 'INTEGER',
+      constraints: { notNull: true, references: { table: TABLES.EMPLOYEES, column: 'id' } },
+    },
+    {
+      name: 'type',
+      type: 'VARCHAR(50)',
+      constraints: { notNull: true },
+    },
+    {
+      name: 'total',
+      type: 'INTEGER',
+      constraints: { notNull: true },
+    },
+    {
+      name: 'used',
+      type: 'INTEGER',
+      constraints: { notNull: true, defaultValue: '0' },
+    },
+    {
+      name: 'remaining',
+      type: 'INTEGER',
+      constraints: { notNull: true, defaultValue: '0' },
+    },
+    {
+      name: 'created_at',
+      type: 'TIMESTAMP WITH TIME ZONE',
+      constraints: { notNull: true, defaultValue: 'CURRENT_TIMESTAMP' },
+    },
+    {
+      name: 'updated_at',
+      type: 'TIMESTAMP WITH TIME ZONE',
+      constraints: { notNull: true, defaultValue: 'CURRENT_TIMESTAMP' },
+    },
+  ],
+};
+
 // Initial seed data
 export const SEED_DATA = {
   users: [
