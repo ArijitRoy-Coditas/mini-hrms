@@ -116,8 +116,7 @@ describe('Leave validation logic', () => {
 
       it('should allow end date after start date', () => {
         const errors = validateLeaveApplication(
-          { type: 'CASUAL', startDate: '2025-01-10', endDate: '2025-01-15', reason: 'Vacation' },
-          employeeId
+          { type: 'CASUAL', startDate: '2025-01-10', endDate: '2025-01-15', reason: 'Vacation' }
         );
         const dateOrderErrors = errors.filter(e => e.field === 'endDate' && e.message.includes('on or after'));
         expect(dateOrderErrors).toHaveLength(0);
