@@ -65,7 +65,7 @@ app.get('/api/admin/dashboard', authenticate, authorize('ADMIN'), (req: AuthRequ
 });
 
 // Protected routes - manager and admin
-app.get('/api/manager/dashboard', authenticate, authorize('ADMIN', 'MANAGER'), (req: AuthRequest, res) => {
+app.get('/api/manager/dashboard', authenticate, authorize('ADMIN', 'MANAGER'), (req: AuthRequest, res: Response) => {
   res.json({ message: 'Manager dashboard data', user: req.user });
 });
 
