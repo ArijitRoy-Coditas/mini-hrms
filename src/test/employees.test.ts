@@ -200,7 +200,7 @@ describe('Employee Management API', () => {
     });
 
     it('should filter by department', async () => {
-      const allEmployees = Array.from(mockEmployees.values());
+      const allEmployees = Object.values(mockEmployees);
       (mockPool.query as jest.Mock)
         .mockResolvedValueOnce(mockQuery([{ count: allEmployees.length.toString() }]))
         .mockResolvedValueOnce(mockQuery(allEmployees));
