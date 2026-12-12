@@ -1,0 +1,70 @@
+{
+  "verdict": "changes",
+  "issues": [
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 1,
+      "rule": "spec-leave-balance",
+      "message": "Missing leave balances table in database schema. The spec requires tracking leave balances (Casual: 12/year, Sick: 10/year, Earned: 15/year) but no table is defined for this. The LeaveBalance interface exists in types.ts but has no corresponding database schema."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 1,
+      "rule": "spec-leave-balance",
+      "message": "Missing leave balance columns in employees table. The spec requires leave balances to be tracked per employee, but the EMPLOYEES_TABLE has no columns for leave balances."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 37,
+      "rule": "spec-leave-balance",
+      "message": "LeaveBalance interface exists but has no corresponding database schema. The interface defines type, total, used, and remaining fields but these are not reflected in the database schema."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 1,
+      "rule": "spec-leave-balance",
+      "message": "Missing leave balance seed data. The spec requires initial leave balances for employees but SEED_DATA does not include any leave balance information."
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "express",
+      "approved": true,
+      "reason": "Required for REST API server"
+    },
+    {
+      "name": "pg",
+      "approved": true,
+      "reason": "Required for PostgreSQL database connectivity"
+    },
+    {
+      "name": "jest",
+      "approved": true,
+      "reason": "Required for testing"
+    },
+    {
+      "name": "ts-jest",
+      "approved": true,
+      "reason": "Required for TypeScript test transformation"
+    },
+    {
+      "name": "ts-node",
+      "approved": true,
+      "reason": "Required for running TypeScript files"
+    },
+    {
+      "name": "@types/jest",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions for Jest"
+    },
+    {
+      "name": "@types/node",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions for Node.js"
+    }
+  ]
+}
