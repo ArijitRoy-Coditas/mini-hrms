@@ -83,4 +83,4 @@ if (require.main === module) {
     });
 }
 
-export { seedDatabase };
+
