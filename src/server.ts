@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import { Pool } from 'pg';
 import { MIGRATIONS, SEED_DATA, TABLES } from './schema';
 import { login, authenticate, authorize, AuthRequest, pool as authPool } from './auth';
