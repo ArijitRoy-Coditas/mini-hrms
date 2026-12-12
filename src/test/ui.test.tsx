@@ -721,7 +721,7 @@ describe('Leave Management UI Component', () => {
 
   describe('setLeaveRequests', () => {
     it('should set requests and filter pending', () => {
-      const approvedRequest = { ...mockRequest, id: 2, status: 'APPROVED' };
+      const approvedRequest = { ...mockRequest, id: 2, status: 'APPROVED' as LeaveStatus };
       const state = setLeaveRequests(initialLeaveState, [mockRequest, approvedRequest]);
       expect(state.requests).toHaveLength(2);
       expect(state.pendingRequests).toHaveLength(1);
