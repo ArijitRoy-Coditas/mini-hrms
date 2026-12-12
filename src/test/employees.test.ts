@@ -175,7 +175,7 @@ describe('Employee Management API', () => {
     it('should allow EMPLOYEE to list only their own data', async () => {
       (mockPool.query as jest.Mock)
         .mockResolvedValueOnce(mockQuery([{ count: '1' }]))
-        .mockResolvedValueOnce(mockQuery([mockEmployees.get(3)]));
+        .mockResolvedValueOnce(mockQuery([mockEmployees[3]]));
 
       const response = await request(app)
         .get('/api/employees')
