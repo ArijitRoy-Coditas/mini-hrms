@@ -166,13 +166,13 @@ describe('Database Seeder', () => {
     const firstInsertIndex = mockPool.queries.findIndex((q) =>
       q.text.includes('INSERT INTO')
     );
-    expect(mockPool.queries.indexOf(beginQuery)).toBeLessThan(firstInsertIndex);
+    expect(mockPool.queries.indexOf(beginQuery!)).toBeLessThan(firstInsertIndex);
     // COMMIT should come after all inserts
     const lastInsertIndex = mockPool.queries
       .map((q, i) => (q.text.includes('INSERT INTO') ? i : -1))
       .filter((i) => i >= 0)
       .pop();
-    expect(mockPool.queries.indexOf(commitQuery)).toBeGreaterThan(lastInsertIndex!);
+    expect(mockPool.queries.indexOf(commitQuery!)).toBeGreaterThan(lastInsertIndex!);
   });
 
   it('should hash passwords for all users', async () => {
