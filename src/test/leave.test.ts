@@ -141,8 +141,7 @@ describe('Leave validation logic', () => {
       it('should allow start date today', () => {
         const today = new Date().toISOString().split('T')[0];
         const errors = validateLeaveApplication(
-          { type: 'CASUAL', startDate: today, endDate: today, reason: 'Vacation' },
-          employeeId
+          { type: 'CASUAL', startDate: today, endDate: today, reason: 'Vacation' }
         );
         const pastErrors = errors.filter(e => e.field === 'startDate' && e.message.includes('past'));
         expect(pastErrors).toHaveLength(0);
