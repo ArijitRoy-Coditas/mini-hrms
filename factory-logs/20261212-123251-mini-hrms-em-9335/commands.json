@@ -1,0 +1,15 @@
+{
+  "install": [],
+  "setup": null,
+  "build": null,
+  "test": null,
+  "test_single": null,
+  "lint": null,
+  "start": null,
+  "start_url": null,
+  "start_ready_regex": null,
+  "runner": "generic",
+  "standards": [],
+  "ui_auth": null,
+  "new_project": true
+}

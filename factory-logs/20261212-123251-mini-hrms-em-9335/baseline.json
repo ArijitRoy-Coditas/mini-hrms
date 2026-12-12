@@ -1,0 +1,13 @@
+{
+  "runner": "generic",
+  "build_passed": null,
+  "build_exit_code": null,
+  "lint_error_count": null,
+  "lint_exit_code": null,
+  "passing_tests": [],
+  "all_tests": [],
+  "test_parsed": false,
+  "test_failure_count": null,
+  "test_exit_code": null,
+  "head": "f0907f39d70f86c8ad6d869d85cf4c12f9ad034c"
+}
