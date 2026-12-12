@@ -40,15 +40,10 @@ import {
   getBalanceError,
   updateLeaveApplicationField,
   updateLeaveActionField,
-  setLeaveApplying,
-  setLeaveApplicationError,
   setLeaveBalances,
   setLeaveRequests,
-  setLeaveLoading,
   selectLeaveRequest,
   closeActionModal,
-  setLeaveActing,
-  setLeaveActionError,
   leaveApplicationFields,
   leaveActionFields,
   LEAVE_STATUS_CONFIG,
@@ -57,7 +52,7 @@ import {
   LEAVE_TYPES,
 } from '../ui/leave';
 
-import { LeaveType, LeaveStatus, LeaveBalance, LeaveRequest } from '../types';
+import { LeaveType, LeaveBalance, LeaveRequest } from '../types';
 
 // ---------------------------------------------------------------------------
 // Login UI tests
