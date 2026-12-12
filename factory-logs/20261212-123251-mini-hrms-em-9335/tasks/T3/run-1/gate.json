@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "integrity",
+      "passed": true,
+      "duration_s": null,
+      "passing": null,
+      "total": null,
+      "newly_failing": [],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [],
+      "blocked": [],
+      "warnings": []
+    },
+    {
+      "name": "tests",
+      "passed": true,
+      "duration_s": null,
+      "passing": 53,
+      "total": 53,
+      "newly_failing": [],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [],
+      "blocked": [],
+      "warnings": []
+    },
+    {
+      "name": "ratchet",
+      "passed": true,
+      "duration_s": null,
+      "passing": null,
+      "total": null,
+      "newly_failing": [],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [],
+      "blocked": [],
+      "warnings": []
+    },
+    {
+      "name": "secrets",
+      "passed": true,
+      "duration_s": null,
+      "passing": null,
+      "total": null,
+      "newly_failing": [],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [],
+      "blocked": [],
+      "warnings": []
+    }
+  ],
+  "dependencies_installed": [],
+  "feedback_for_builder": ""
+}

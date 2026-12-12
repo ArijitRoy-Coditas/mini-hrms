@@ -1,0 +1,274 @@
+{
+  "run_id": "20261212-123251-mini-hrms-em-9335",
+  "team": "token-burner",
+  "phase": "building",
+  "started_at": "2026-12-12T07:02:51.587166Z",
+  "ended_at": null,
+  "generated_at": "2026-12-12T10:03:32.015637Z",
+  "where": {
+    "slowest_stations": [
+      {
+        "station": "building",
+        "duration_s": 7901.979111999999
+      },
+      {
+        "station": "analysing",
+        "duration_s": 224.715357
+      },
+      {
+        "station": "planning",
+        "duration_s": 129.189516
+      }
+    ],
+    "heaviest_roles": [
+      {
+        "role": "builder",
+        "tokens": 17254717
+      },
+      {
+        "role": "reviewer",
+        "tokens": 2769662
+      },
+      {
+        "role": "qa",
+        "tokens": 32099
+      }
+    ],
+    "long_tasks": [
+      {
+        "id": "T2",
+        "title": "Implement authentication and role-based access control",
+        "status": "merged",
+        "builder_runs": 3,
+        "review_rounds": 1
+      }
+    ]
+  },
+  "stations": [
+    {
+      "station": "preflight",
+      "start": "2026-12-12T07:02:51.587166Z",
+      "end": "2026-12-12T07:02:54.962574Z",
+      "duration_s": 3.375408,
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "station": "intake",
+      "start": "2026-12-12T07:02:54.962574Z",
+      "end": "2026-12-12T07:02:55.220493Z",
+      "duration_s": 0.257919,
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "station": "mapping",
+      "start": "2026-12-12T07:02:55.220493Z",
+      "end": "2026-12-12T07:02:55.239089Z",
+      "duration_s": 0.018596,
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "station": "analysing",
+      "start": "2026-12-12T07:02:55.239089Z",
+      "end": "2026-12-12T07:06:39.954446Z",
+      "duration_s": 224.715357,
+      "model_calls": 3,
+      "tokens_in": 11758,
+      "tokens_out": 2978,
+      "cost_usd": 0.0
+    },
+    {
+      "station": "planning",
+      "start": "2026-12-12T07:06:39.954446Z",
+      "end": "2026-12-12T07:08:49.143962Z",
+      "duration_s": 129.189516,
+      "model_calls": 2,
+      "tokens_in": 9439,
+      "tokens_out": 1624,
+      "cost_usd": 0.0
+    },
+    {
+      "station": "building",
+      "start": "2026-12-12T07:08:49.143962Z",
+      "end": null,
+      "duration_s": 7901.979111999999,
+      "model_calls": 779,
+      "tokens_in": 19793763,
+      "tokens_out": 262715,
+      "cost_usd": 0.0
+    }
+  ],
+  "roles": [
+    {
+      "role": "analyst",
+      "model_calls": 3,
+      "tokens_in": 11758,
+      "tokens_out": 2978,
+      "cost_usd": 0.0,
+      "retries": 0,
+      "fallbacks": 0,
+      "tool_calls": 2,
+      "tool_denials": 0
+    },
+    {
+      "role": "planner",
+      "model_calls": 2,
+      "tokens_in": 9439,
+      "tokens_out": 1624,
+      "cost_usd": 0.0,
+      "retries": 0,
+      "fallbacks": 0,
+      "tool_calls": 1,
+      "tool_denials": 0
+    },
+    {
+      "role": "builder",
+      "model_calls": 627,
+      "tokens_in": 17031870,
+      "tokens_out": 222847,
+      "cost_usd": 0.0,
+      "retries": 139,
+      "fallbacks": 26,
+      "tool_calls": 810,
+      "tool_denials": 18
+    },
+    {
+      "role": "reviewer",
+      "model_calls": 145,
+      "tokens_in": 2730191,
+      "tokens_out": 39471,
+      "cost_usd": 0.0,
+      "retries": 5,
+      "fallbacks": 1,
+      "tool_calls": 167,
+      "tool_denials": 0
+    },
+    {
+      "role": "qa",
+      "model_calls": 7,
+      "tokens_in": 31702,
+      "tokens_out": 397,
+      "cost_usd": 0.0,
+      "retries": 0,
+      "fallbacks": 0,
+      "tool_calls": 1,
+      "tool_denials": 0
+    }
+  ],
+  "loops": {
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "Set up project skeleton, shared types, and database schema",
+        "status": "merged",
+        "builder_runs": 1,
+        "review_rounds": 2
+      },
+      {
+        "id": "T2",
+        "title": "Implement authentication and role-based access control",
+        "status": "merged",
+        "builder_runs": 3,
+        "review_rounds": 1
+      },
+      {
+        "id": "T3",
+        "title": "Implement employee CRUD with deactivate functionality",
+        "status": "merged",
+        "builder_runs": 1,
+        "review_rounds": 1
+      },
+      {
+        "id": "T4",
+        "title": "Implement leave balance and validation logic",
+        "status": "merged",
+        "builder_runs": 1,
+        "review_rounds": 1
+      },
+      {
+        "id": "T5",
+        "title": "Implement leave approval/rejection workflow",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      },
+      {
+        "id": "T6",
+        "title": "Implement leave cancellation and employee dashboard",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      },
+      {
+        "id": "T7",
+        "title": "Implement manager dashboard and leave request list",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      },
+      {
+        "id": "T8",
+        "title": "Implement admin dashboard and employee on leave tracking",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      },
+      {
+        "id": "T9",
+        "title": "Seed database with initial users and test data",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      },
+      {
+        "id": "T10",
+        "title": "Create UI components for login, employee management, and leave workflows",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      },
+      {
+        "id": "T11",
+        "title": "Implement dashboard UI components for all roles",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      },
+      {
+        "id": "T12",
+        "title": "Run full test suite and verify all acceptance criteria",
+        "status": "pending",
+        "builder_runs": 0,
+        "review_rounds": 0
+      }
+    ],
+    "final_gate_cycles": 0,
+    "ci_fix_cycles": 0,
+    "retries": 144,
+    "fallbacks": 27,
+    "tool_denials": 18,
+    "questions": 4
+  },
+  "totals": {
+    "tokens_in": 18910617,
+    "tokens_out": 254612,
+    "cost_usd": 0.0,
+    "model_calls": 784,
+    "wall_s": 10840.428471,
+    "active_s": 8259.535908,
+    "commits": 4,
+    "tests_baseline": 0,
+    "tests_passing": 53,
+    "tests_total": 53,
+    "hidden_passing": 0,
+    "hidden_total": 0
+  }
+}
