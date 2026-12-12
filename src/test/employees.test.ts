@@ -220,7 +220,7 @@ describe('Employee Management API', () => {
 
   describe('GET /api/employees/:id - View employee', () => {
     it('should return employee details for ADMIN', async () => {
-      (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([mockEmployees.get(1)]));
+      (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([mockEmployees[1]]));
 
       const response = await request(app)
         .get('/api/employees/1')
