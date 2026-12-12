@@ -70,7 +70,7 @@ app.get('/api/manager/dashboard', authenticate, authorize('ADMIN', 'MANAGER'), (
 });
 
 // Protected routes - all authenticated users
-app.get('/api/employee/profile', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), (req: AuthRequest, res) => {
+app.get('/api/employee/profile', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), (req: AuthRequest, res: Response) => {
   res.json({ message: 'Employee profile data', user: req.user });
 });
 
