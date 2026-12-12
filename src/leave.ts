@@ -54,8 +54,7 @@ export function calculateLeaveDays(startDate: string, endDate: string): number {
 
 // Validate leave application input
 export function validateLeaveApplication(
-  body: any,
-  employeeId: number
+  body: any
 ): Array<{ field: string; message: string }> {
   const errors: Array<{ field: string; message: string }> = [];
 
