@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="19" failures="0" errors="0" time="2.838">
-  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T09:43:15" time="1.881" tests="19">
-    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.008">
+<testsuites name="jest tests" tests="19" failures="0" errors="0" time="3.176">
+  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T09:43:37" time="1.96" tests="19">
+    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.009">
     </testcase>
     <testcase classname="Types Employee interface should have correct structure" name="Types Employee interface should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0.001">
+    <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0">
     </testcase>
     <testcase classname="Types Leave types should define valid leave types" name="Types Leave types should define valid leave types" time="0.001">
     </testcase>
@@ -15,23 +15,23 @@
     </testcase>
     <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0">
     </testcase>
-    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0">
+    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0.001">
+    <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0">
     </testcase>
-    <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0">
+    <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0.001">
     </testcase>
     <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0">
     </testcase>
     <testcase classname="Schema Employees table should have correct columns" name="Schema Employees table should have correct columns" time="0.001">
     </testcase>
-    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0">
+    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0">
     </testcase>
     <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0.001">
     </testcase>
-    <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0">
+    <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have managers" name="Schema Seed data should have managers" time="0">
     </testcase>
