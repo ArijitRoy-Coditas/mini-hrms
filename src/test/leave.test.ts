@@ -2,13 +2,10 @@ import { validateLeaveApplication, calculateLeaveDays, LEAVE_BALANCE_DEFAULTS } 
 
 describe('Leave validation logic', () => {
   describe('validateLeaveApplication', () => {
-    const employeeId = 4;
-
     describe('Missing or invalid fields', () => {
       it('should return errors for missing type', () => {
         const errors = validateLeaveApplication(
-          { startDate: '2025-01-10', endDate: '2025-01-12', reason: 'Vacation' },
-          employeeId
+          { startDate: '2025-01-10', endDate: '2025-01-12', reason: 'Vacation' }
         );
         expect(errors).toContainEqual({
           field: 'type',
