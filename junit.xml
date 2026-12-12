@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="19" failures="0" errors="0" time="4.125">
-  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T09:55:45" time="2.643" tests="19">
-    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.01">
+<testsuites name="jest tests" tests="19" failures="0" errors="0" time="4.081">
+  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T09:56:47" time="2.11" tests="19">
+    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.007">
     </testcase>
     <testcase classname="Types Employee interface should have correct structure" name="Types Employee interface should have correct structure" time="0.001">
     </testcase>
@@ -13,29 +13,29 @@
     </testcase>
     <testcase classname="Types Create employee request should have correct structure" name="Types Create employee request should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0.001">
+    <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0">
     </testcase>
-    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0">
+    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0">
+    <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0.001">
     </testcase>
     <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0.001">
     </testcase>
-    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0">
+    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0.001">
     </testcase>
     <testcase classname="Schema Employees table should have correct columns" name="Schema Employees table should have correct columns" time="0.001">
     </testcase>
-    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.001">
+    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.003">
     </testcase>
-    <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0.001">
+    <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0">
+    <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have managers" name="Schema Seed data should have managers" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0">
+    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0.001">
     </testcase>
     <testcase classname="Schema Schema version should be defined" name="Schema Schema version should be defined" time="0">
     </testcase>
