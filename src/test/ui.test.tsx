@@ -436,7 +436,7 @@ describe('Employee Management UI Component', () => {
 
   describe('toCreateEmployeeRequest', () => {
     it('should convert form data to create request', () => {
-      const formData = {
+      const formData: { fullName: string; email: string; phone: string; department: string; designation: string; dateOfJoining: string; managerId: number | null; status: 'ACTIVE' | 'INACTIVE' } = {
         fullName: 'John Doe ',
         email: 'john@company.com ',
         phone: '+1-555-0100',
@@ -455,7 +455,7 @@ describe('Employee Management UI Component', () => {
 
   describe('toUpdateEmployeeRequest', () => {
     it('should convert form data to update request with only non-empty fields', () => {
-      const formData = {
+      const formData: { fullName: string; email: string; phone: string; department: string; designation: string; dateOfJoining: string; managerId: number | null; status: 'ACTIVE' | 'INACTIVE' } = {
         fullName: 'John Doe',
         email: '',
         phone: '+1-555-0100',
