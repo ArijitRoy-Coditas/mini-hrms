@@ -84,9 +84,6 @@ describe('Authentication API', () => {
 
     beforeAll(async () => {
       // Get admin token
-      const adminRes = await request(app)
-        .post('/api/login')
-        .send({ email: 'admin@company.com', password: 'adminpassword' });
       // Admin seed data has a placeholder hash, so login will fail.
       // Instead, create a dedicated admin user for testing.
       const adminPassword = 'adminpassword123';
