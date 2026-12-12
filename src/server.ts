@@ -60,7 +60,7 @@ async function initializeDatabase(): Promise<void> {
 app.post('/api/login', login);
 
 // Protected routes - example: admin-only route
-app.get('/api/admin/dashboard', authenticate, authorize('ADMIN'), (req: AuthRequest, res) => {
+app.get('/api/admin/dashboard', authenticate, authorize('ADMIN'), (req: AuthRequest, res: Response) => {
   res.json({ message: 'Admin dashboard data', user: req.user });
 });
 
