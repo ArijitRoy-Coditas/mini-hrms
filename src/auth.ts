@@ -13,7 +13,7 @@ const JWT_EXPIRES_IN = '24h';
 // Can be overridden for testing via setPool()
 let dbPool: Pool | null = null;
 
-export function getPool(): Pool {
+function getPool(): Pool {
   if (!dbPool) {
     dbPool = new Pool({
       connectionString: process.env.DATABASE_URL,
@@ -22,7 +22,7 @@ export function getPool(): Pool {
   return dbPool;
 }
 
-export function setPool(pool: Pool): void {
+function setPool(pool: Pool): void {
   dbPool = pool;
 }
 
