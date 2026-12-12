@@ -35,8 +35,7 @@ describe('Leave validation logic', () => {
 
       it('should return errors for invalid start date format', () => {
         const errors = validateLeaveApplication(
-          { type: 'CASUAL', startDate: '01-10-2025', endDate: '2025-01-12', reason: 'Vacation' },
-          employeeId
+          { type: 'CASUAL', startDate: '01-10-2025', endDate: '2025-01-12', reason: 'Vacation' }
         );
         expect(errors).toContainEqual({
           field: 'startDate',
