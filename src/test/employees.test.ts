@@ -382,9 +382,6 @@ describe('Employee Management API', () => {
 
       // Check employee exists
       (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([{ id: 2 }]));
-      // No email conflict
-      (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([]));
-      // Manager validation (not applicable here)
       // Update and return
       (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([{
         id: 2,
