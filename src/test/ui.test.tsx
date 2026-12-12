@@ -123,9 +123,9 @@ describe('Login UI Component', () => {
     });
 
     it('should clear errors for the updated field', () => {
-      const stateWithErrors = {
+      const stateWithErrors: typeof initialLoginState = {
         ...initialLoginState,
-        errors: [{ field: 'email', message: 'Email is required' }],
+        errors: [{ field: 'email' as const, message: 'Email is required' }],
       };
       const state = updateLoginField(stateWithErrors, 'email', 'test@company.com');
       expect(state.errors).toHaveLength(0);
