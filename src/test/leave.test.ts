@@ -25,8 +25,7 @@ describe('Leave validation logic', () => {
 
       it('should return errors for missing start date', () => {
         const errors = validateLeaveApplication(
-          { type: 'CASUAL', endDate: '2025-01-12', reason: 'Vacation' },
-          employeeId
+          { type: 'CASUAL', endDate: '2025-01-12', reason: 'Vacation' }
         );
         expect(errors).toContainEqual({
           field: 'startDate',
