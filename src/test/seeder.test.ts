@@ -76,26 +76,33 @@ describe('Database Seeder', () => {
     // Admin (id=1) should have no manager
     const adminInsert = employeeInserts.find((q) => q.params[0] === 1);
     expect(adminInsert).toBeDefined();
-    expect(adminInsert.params[8]).toBeNull(); // manager_id is null
+    expect(adminInsert && adminInsert.params[8]).toBeNull(); // manager_id is null
 
     // Managers (id=2,3) should report to admin (id=1)
     const manager2Insert = employeeInserts.find((q) => q.params[0] === 2);
     const manager3Insert = employeeInserts.find((q) => q.params[0] === 3);
-    expect(manager2Insert.params[8]).toBe(1);
-    expect(manager3Insert.params[8]).toBe(1);
+    expect(manager2Insert).toBeDefined();
+    expect(manager3Insert).toBeDefined();
+    expect(manager2Insert && manager2Insert.params[8]).toBe(1);
+    expect(manager3Insert && manager3Insert.params[8]).toBe(1);
 
     // Employees (id=4-8) should report to managers
     const emp4Insert = employeeInserts.find((q) => q.params[0] === 4);
     const emp5Insert = employeeInserts.find((q) => q.params[0] === 5);
     const emp8Insert = employeeInserts.find((q) => q.params[0] === 8);
-    expect(emp4Insert.params[8]).toBe(2); // reports to manager 1
-    expect(emp5Insert.params[8]).toBe(2);
-    expect(emp8Insert.params[8]).toBe(2);
+    expect(emp4Insert).toBeDefined();
+    expect(emp5Insert).toBeDefined();
+    expect(emp8Insert).toBeDefined();
+    expect(emp4Insert && emp4Insert.params[8]).toBe(2); // reports to manager 1
+    expect(emp5Insert && emp5Insert.params[8]).toBe(2);
+    expect(emp8Insert && emp8Insert.params[8]).toBe(2);
 
     const emp6Insert = employeeInserts.find((q) => q.params[0] === 6);
     const emp7Insert = employeeInserts.find((q) => q.params[0] === 7);
-    expect(emp6Insert.params[8]).toBe(3); // reports to manager 2
-    expect(emp7Insert.params[8]).toBe(3);
+    expect(emp6Insert).toBeDefined();
+    expect(emp7Insert).toBeDefined();
+    expect(emp6Insert && emp6Insert.params[8]).toBe(3); // reports to manager 2
+    expect(emp7Insert && emp7Insert.params[8]).toBe(3);
   });
 
   it('should seed leave balances for all employees except admin', async () => {
