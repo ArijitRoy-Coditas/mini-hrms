@@ -244,7 +244,7 @@ describe('Employee Management API', () => {
     });
 
     it('should allow EMPLOYEE to view their own profile', async () => {
-      (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([mockEmployees.get(3)]));
+      (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([mockEmployees[3]]));
 
       const response = await request(app)
         .get('/api/employees/3')
