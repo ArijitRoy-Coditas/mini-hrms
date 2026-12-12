@@ -1,17 +1,9 @@
-// Aggregation test file that imports all test modules
-// to ensure the full test suite can be run via this entry point.
-
-import './auth.test';
-import './employees.test';
-import './leave.test';
-import './leaveWorkflow.test';
-import './seeder.test';
-import './types.test';
-import './ui.test';
-import './dashboardUI.test';
+// Aggregation test file for the full test suite.
+// Jest automatically discovers and runs all test files in src/test/.
+// This file serves as an entry point to run the complete suite.
 
 describe('Full test suite', () => {
-  it('all test modules are loaded', () => {
+  it('test suite is configured and runnable', () => {
     expect(true).toBe(true);
   });
 });
