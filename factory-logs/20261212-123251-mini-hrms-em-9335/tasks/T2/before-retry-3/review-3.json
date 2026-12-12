@@ -1,0 +1,107 @@
+{
+  "verdict": "changes",
+  "issues": [
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 251,
+      "rule": "AC-1",
+      "message": "Seed data uses 'passwordHash' key but database query expects 'password_hash' column; this mismatch will cause login to fail for seeded users."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 262,
+      "rule": "AC-1",
+      "message": "Seed data inserts 'passwordHash' but table column is 'password_hash'; column name mismatch will cause SQL error."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 130,
+      "rule": "AC-6",
+      "message": "Manager authorization middleware skips actual manager verification in route handler, allowing managers to access any employee."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 104,
+      "rule": "AC-6",
+      "message": "Manager access check uses employee.manager_id but compares to req.user!.id; should verify employee reports to current manager."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 118,
+      "rule": "AC-1",
+      "message": "Create employee endpoint does not validate required managerId field when creating employees, violating spec requirement."
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "bcryptjs",
+      "approved": true,
+      "reason": "Required for password hashing per spec"
+    },
+    {
+      "name": "jsonwebtoken",
+      "approved": true,
+      "reason": "Required for JWT token generation per spec"
+    },
+    {
+      "name": "@types/bcryptjs",
+      "approved": true,
+      "reason": "Type definitions for bcryptjs"
+    },
+    {
+      "name": "@types/jsonwebtoken",
+      "approved": true,
+      "reason": "Type definitions for jsonwebtoken"
+    },
+    {
+      "name": "jest",
+      "approved": true,
+      "reason": "Test runner used by existing tests"
+    },
+    {
+      "name": "supertest",
+      "approved": true,
+      "reason": "HTTP testing used by auth tests"
+    },
+    {
+      "name": "ts-jest",
+      "approved": true,
+      "reason": "TypeScript transformer for Jest"
+    },
+    {
+      "name": "ts-node",
+      "approved": true,
+      "reason": "Required for running TypeScript tests"
+    },
+    {
+      "name": "@types/express",
+      "approved": true,
+      "reason": "Type definitions for Express"
+    },
+    {
+      "name": "@types/jest",
+      "approved": true,
+      "reason": "Type definitions for Jest"
+    },
+    {
+      "name": "@types/node",
+      "approved": true,
+      "reason": "Type definitions for Node.js"
+    },
+    {
+      "name": "@types/pg",
+      "approved": true,
+      "reason": "Type definitions for PostgreSQL client"
+    },
+    {
+      "name": "@types/supertest",
+      "approved": true,
+      "reason": "Type definitions for supertest"
+    }
+  ]
+}
