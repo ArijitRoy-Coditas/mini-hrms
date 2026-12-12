@@ -98,8 +98,7 @@ describe('Leave validation logic', () => {
     describe('Date order validation', () => {
       it('should return error when end date is before start date', () => {
         const errors = validateLeaveApplication(
-          { type: 'CASUAL', startDate: '2025-01-15', endDate: '2025-01-10', reason: 'Vacation' },
-          employeeId
+          { type: 'CASUAL', startDate: '2025-01-15', endDate: '2025-01-10', reason: 'Vacation' }
         );
         expect(errors).toContainEqual({
           field: 'endDate',
