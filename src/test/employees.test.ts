@@ -31,6 +31,61 @@ function mockQuery(rows: any, rowCount?: number) {
   };
 }
 
+const mockEmployees: Record<number, any> = {
+  1: {
+    id: 1,
+    full_name: 'Admin User',
+    email: 'admin@company.com',
+    phone: '+1-555-0100',
+    department: 'HR',
+    designation: 'HR Manager',
+    date_of_joining: '2020-01-01',
+    manager_id: null,
+    status: 'ACTIVE',
+    created_at: '2020-01-01T00:00:00Z',
+    updated_at: '2020-01-01T00:00:00Z',
+  },
+  2: {
+    id: 2,
+    full_name: 'Manager One',
+    email: 'manager1@company.com',
+    phone: '+1-555-0101',
+    department: 'Engineering',
+    designation: 'Engineering Lead',
+    date_of_joining: '2021-01-15',
+    manager_id: 1,
+    status: 'ACTIVE',
+    created_at: '2021-01-15T00:00:00Z',
+    updated_at: '2021-01-15T00:00:00Z',
+  },
+  3: {
+    id: 3,
+    full_name: 'Employee One',
+    email: 'employee1@company.com',
+    phone: '+1-555-0110',
+    department: 'Engineering',
+    designation: 'Software Engineer',
+    date_of_joining: '2022-01-10',
+    manager_id: 2,
+    status: 'ACTIVE',
+    created_at: '2022-01-10T00:00:00Z',
+    updated_at: '2022-01-10T00:00:00Z',
+  },
+  4: {
+    id: 4,
+    full_name: 'Employee Two',
+    email: 'employee2@company.com',
+    phone: '+1-555-0111',
+    department: 'Sales',
+    designation: 'Sales Executive',
+    date_of_joining: '2022-02-15',
+    manager_id: 3,
+    status: 'ACTIVE',
+    created_at: '2022-02-15T00:00:00Z',
+    updated_at: '2022-02-15T00:00:00Z',
+  },
+};
+
 describe('Employee Management API', () => {
   let adminToken: string;
   let managerToken: string;
