@@ -362,6 +362,20 @@ export async function approveLeave(req: AuthRequest, res: Response): Promise<voi
     // Deduct balance on approval
     const daysApproved = calculateLeaveDays(leave.start_date, leave.end_date);
 
+    // Verify leave balance exists
+    const balanceResult = await pool.query(
+      `SELECT id, total, used, remaining FROM ${TABLES.LEAVE_BALANCES}
+       WHERE employee_id = $1 AND type = $2`,
+      [leave.employee_id, leave.type]
+    );
+
+    if (balanceResult.rows.length === 0) {
+      res.status(400).json({
+        errors: [{ field: 'balance', message: 'No leave balance found for this leave type' }],
+      });
+      return;
+    }
+
     // Update leave balance
     await pool.query(
       `UPDATE ${TABLES.LEAVE_BALANCES}
