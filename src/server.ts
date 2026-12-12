@@ -10,6 +10,15 @@ import {
   deactivateEmployee,
   requireAdmin,
 } from './employees';
+import {
+  applyForLeave,
+  getLeaveBalances,
+  getLeaveRequests,
+  approveLeave,
+  rejectLeave,
+  cancelLeave,
+  getPendingLeaveRequests,
+} from './leave';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -73,6 +82,15 @@ app.get('/api/employees/:id', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLO
 app.post('/api/employees', authenticate, requireAdmin, createEmployee);
 app.put('/api/employees/:id', authenticate, requireAdmin, updateEmployee);
 app.delete('/api/employees/:id', authenticate, requireAdmin, deactivateEmployee);
+
+// Leave management routes
+app.post('/api/leave/apply', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), applyForLeave);
+app.get('/api/leave/balances', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), getLeaveBalances);
+app.get('/api/leave/requests', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), getLeaveRequests);
+app.post('/api/leave/:id/approve', authenticate, authorize('ADMIN', 'MANAGER'), approveLeave);
+app.post('/api/leave/:id/reject', authenticate, authorize('ADMIN', 'MANAGER'), rejectLeave);
+app.post('/api/leave/:id/cancel', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), cancelLeave);
+app.get('/api/leave/pending', authenticate, authorize('ADMIN', 'MANAGER'), getPendingLeaveRequests);
 
 // Protected routes - example: admin-only route
 app.get('/api/admin/dashboard', authenticate, authorize('ADMIN'), (req: AuthRequest, res: Response) => {
