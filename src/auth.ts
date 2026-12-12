@@ -192,4 +192,4 @@ export function authorize(...allowedRoles: UserRole[]) {
   };
 }
 
-export { pool };
+export { getPool, setPool };
