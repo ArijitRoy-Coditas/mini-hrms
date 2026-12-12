@@ -2,7 +2,33 @@ import { Response } from 'express';
 import { AuthRequest, getPool } from './auth';
 import { TABLES } from './schema';
 import { LeaveBalance, LeaveRequest, EmployeeDashboardData } from './types';
-import { mapRowToLeaveBalance, mapRowToLeaveRequest } from './leave';
+
+// Map a database row to a LeaveRequest object
+function mapRowToLeaveRequest(row: any): LeaveRequest {
+  return {
+    id: row.id,
+    employeeId: row.employee_id,
+    managerId: row.manager_id,
+    type: row.type as 'CASUAL' | 'SICK' | 'EARNED',
+    startDate: row.start_date ? new Date(row.start_date).toISOString().split('T')[0] : '',
+    endDate: row.end_date ? new Date(row.end_date).toISOString().split('T')[0] : '',
+    reason: row.reason,
+    status: row.status as 'PENDING' | 'APPROVED' | 'REJECTED' | 'CANCELLED',
+    comment: row.comment ?? undefined,
+    createdAt: row.created_at ? new Date(row.created_at).toISOString() : '',
+    updatedAt: row.updated_at ? new Date(row.updated_at).toISOString() : '',
+  };
+}
+
+// Map a database row to a LeaveBalance object
+function mapRowToLeaveBalance(row: any): LeaveBalance {
+  return {
+    type: row.type as 'CASUAL' | 'SICK' | 'EARNED',
+    total: row.total,
+    used: row.used,
+    remaining: row.remaining,
+  };
+}
 
 // GET /api/employee/dashboard - Employee dashboard: balances + recent leave history
 export async function getEmployeeDashboard(req: AuthRequest, res: Response): Promise<void> {
