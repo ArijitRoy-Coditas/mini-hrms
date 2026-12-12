@@ -10,6 +10,15 @@ import {
   deactivateEmployee,
   requireAdmin,
 } from './employees';
+import {
+  applyForLeave,
+  getLeaveBalances,
+  getLeaveRequests,
+  approveLeave,
+  rejectLeave,
+  cancelLeave,
+  getPendingLeaveRequests,
+} from './leave';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
