@@ -31,11 +31,6 @@ class MockClient {
     // no-op
   }
 
-  async query(text: string, params?: any[]) {
-    this.pool.queries.push({ text, params: params ?? [] });
-    return { rows: [], rowCount: 0 };
-  }
-
   async COMMIT() {
     // no-op
   }
