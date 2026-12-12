@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 // Use the same pool from auth module
-const pool: Pool = authPool;
+const pool: Pool = getPool();
 
 // Initialize database: create tables and seed data
 async function initializeDatabase(): Promise<void> {
