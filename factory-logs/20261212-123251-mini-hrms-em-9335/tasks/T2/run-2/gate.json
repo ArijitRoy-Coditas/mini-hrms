@@ -1,0 +1,102 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "integrity",
+      "passed": true,
+      "duration_s": null,
+      "passing": null,
+      "total": null,
+      "newly_failing": [],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [],
+      "blocked": [],
+      "warnings": []
+    },
+    {
+      "name": "tests",
+      "passed": true,
+      "duration_s": null,
+      "passing": 28,
+      "total": 29,
+      "newly_failing": [],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [],
+      "blocked": [],
+      "warnings": []
+    },
+    {
+      "name": "ratchet",
+      "passed": false,
+      "duration_s": null,
+      "passing": null,
+      "total": null,
+      "newly_failing": [
+        "Authorization Role-based access control should allow admin to create employees::Authorization Role-based access control should allow admin to create employees"
+      ],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [],
+      "blocked": [],
+      "warnings": []
+    },
+    {
+      "name": "secrets",
+      "passed": false,
+      "duration_s": null,
+      "passing": null,
+      "total": null,
+      "newly_failing": [],
+      "output_tail": null,
+      "lost": [],
+      "violations": [],
+      "findings": [
+        {
+          "rule": "secret_pattern",
+          "file": "src/test/auth.test.ts",
+          "line": 30,
+          "message": "possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*"
+        },
+        {
+          "rule": "secret_pattern",
+          "file": "src/test/auth.test.ts",
+          "line": 46,
+          "message": "possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*"
+        },
+        {
+          "rule": "secret_pattern",
+          "file": "src/test/auth.test.ts",
+          "line": 58,
+          "message": "possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*"
+        },
+        {
+          "rule": "secret_pattern",
+          "file": "src/test/auth.test.ts",
+          "line": 78,
+          "message": "possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*"
+        },
+        {
+          "rule": "secret_pattern",
+          "file": "src/test/auth.test.ts",
+          "line": 83,
+          "message": "possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*"
+        },
+        {
+          "rule": "secret_pattern",
+          "file": "src/test/auth.test.ts",
+          "line": 88,
+          "message": "possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*"
+        }
+      ],
+      "blocked": [],
+      "warnings": []
+    }
+  ],
+  "dependencies_installed": [],
+  "feedback_for_builder": "These tests you added do not pass: Authorization Role-based access control should allow admin to create employees::Authorization Role-based access control should allow admin to create employees\n\nPossible secrets in changed files (remove them):\n  - [secret_pattern] src/test/auth.test.ts:30 — possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*\n  - [secret_pattern] src/test/auth.test.ts:46 — possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*\n  - [secret_pattern] src/test/auth.test.ts:58 — possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*\n  - [secret_pattern] src/test/auth.test.ts:78 — possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*\n  - [secret_pattern] src/test/auth.test.ts:83 — possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*\n  - [secret_pattern] src/test/auth.test.ts:88 — possible secret matching (?i)\\b(?:api[_-]?key|secret|password)\\s*"
+}
