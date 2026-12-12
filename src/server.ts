@@ -2,6 +2,14 @@ import express, { Response } from 'express';
 import { Pool } from 'pg';
 import { MIGRATIONS, SEED_DATA, TABLES } from './schema';
 import { login, authenticate, authorize, AuthRequest, getPool } from './auth';
+import {
+  listEmployees,
+  getEmployee,
+  createEmployee,
+  updateEmployee,
+  deactivateEmployee,
+  requireAdmin,
+} from './employees';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
