@@ -1,0 +1,368 @@
+{
+  "verdict": "changes",
+  "issues": [
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 7,
+      "rule": "security",
+      "message": "Hardcoded JWT secret fallback ('your-secret-key-change-in-production') is a critical security vulnerability. In production, this would allow attackers to forge tokens. The code must require JWT_SECRET to be set via environment variable and fail fast if not present."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 11,
+      "rule": "security",
+      "message": "Database connection is created at module load time without error handling. If DATABASE_URL is not set or connection fails, the app will crash or behave unpredictably. Connection should be lazy-initialized or have proper error handling."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 140,
+      "rule": "security",
+      "message": "The create employee endpoint inserts an empty password_hash ('') for new employees. This creates accounts with no valid password, allowing potential unauthorized access. New employees must have a password set during creation or a secure password reset flow."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 210,
+      "rule": "security",
+      "message": "Hardcoded passwords in seed data ('admin123', 'manager123', 'employee123') are a critical security vulnerability. These default credentials must be changed in production and ideally generated securely."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 216,
+      "rule": "security",
+      "message": "The users array in seedDatabase uses 'passwordHash' property but the query uses 'password_hash' column. This mismatch will cause seeding to fail or use undefined values, potentially leaving users without valid password hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 139,
+      "rule": "security",
+      "message": "The create employee endpoint inserts an empty password_hash ('') for new employees. This creates accounts with no valid password, allowing potential unauthorized access. New employees must have a password set during creation or a secure password reset flow."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 64,
+      "rule": "logic",
+      "message": "The canAccessEmployee function checks managerId === user.id, but managerId in the database is the employee's manager, not the user's ID. This logic is inverted and will incorrectly deny managers access to their direct reports."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 101,
+      "rule": "logic",
+      "message": "The employee access check uses employee.manager_id !== req.user!.id to deny access, but this logic is inverted. It should allow access when employee.manager_id === req.user!.id (manager accessing their direct report), not deny."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 78,
+      "rule": "logic",
+      "message": "The login function performs an unnecessary second query to get password_hash after already fetching it in findUserByEmail. This is inefficient and could be combined into a single query."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 14,
+      "rule": "logic",
+      "message": "The Pool is created with only connectionString, but the spec requires role-based access control. The connection should include user credentials and potentially application_name for audit purposes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 114,
+      "rule": "validation",
+      "message": "The create employee endpoint does not validate that managerId (if provided) refers to an existing employee with MANAGER role. This could create invalid employee-manager relationships."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 131,
+      "rule": "validation",
+      "message": "The create employee endpoint uses findUserByEmail to check for existing email, but this only checks users table. It should also check employees table to ensure email uniqueness across both tables."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 13,
+      "rule": "logic",
+      "message": "The initDatabase function is called at module load time in initApp, but there's no mechanism to prevent multiple initializations or handle concurrent initialization. This could cause race conditions during seeding."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 205,
+      "rule": "logic",
+      "message": "The seedDatabase function checks if admin exists by email, but if seeding fails partway through, the app may skip seeding entirely on restart, leaving the database in an inconsistent state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 327,
+      "rule": "logic",
+      "message": "The employee insertion in seedDatabase uses hardcoded IDs (4-8), but the leave_balances table references these IDs. If the employee IDs don't match, leave balances will be incorrect or missing."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 336,
+      "rule": "logic",
+      "message": "The leave_balances seeding uses employeeId 2-8, but the employees table starts at id 1 (admin). The admin (id=1) should also have leave balances (12/10/15) even though they are a manager."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 80,
+      "rule": "type",
+      "message": "The get employee endpoint casts req.params.employeeId using (req as express.Request) instead of AuthRequest, losing the user property. This is inconsistent with other routes and could cause type confusion."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 114,
+      "rule": "validation",
+      "message": "The create employee endpoint destructures managerId from body but doesn't validate it's a number if provided. Invalid managerId values could cause database errors."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 140,
+      "rule": "validation",
+      "message": "The create employee endpoint inserts an empty password_hash ('') for new employees. This creates accounts with no valid password, allowing potential unauthorized access."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 152,
+      "rule": "validation",
+      "message": "The create employee endpoint returns { id: userId, message: 'Employee created successfully' } but the spec requires the response to include the full employee object with all fields."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 10,
+      "rule": "logic",
+      "message": "The Pool is created at module load time with DATABASE_URL from environment. If DATABASE_URL is not set, the app will fail at runtime with a cryptic error. The app should validate required environment variables on startup."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 226,
+      "rule": "logic",
+      "message": "The seedDatabase function inserts users with a loop but doesn't handle the case where the database connection fails mid-seed. This could leave the database in a partially seeded state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 325,
+      "rule": "logic",
+      "message": "The employee insertion in seedDatabase uses a loop without transaction support. If one insertion fails, previous insertions won't be rolled back, leaving the database in an inconsistent state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 365,
+      "rule": "logic",
+      "message": "The leave_balances insertion in seedDatabase uses a loop without transaction support. If one insertion fails, previous insertions won't be rolled back, leaving the database in an inconsistent state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 52,
+      "rule": "logic",
+      "message": "The get all employees endpoint returns all employees without filtering by manager for MANAGER role. The spec requires managers to only see their direct reports."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 101,
+      "rule": "logic",
+      "message": "The employee access check uses employee.manager_id !== req.user!.id to deny access, but this logic is inverted. It should allow access when employee.manager_id === req.user!.id (manager accessing their direct report), not deny."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 114,
+      "rule": "validation",
+      "message": "The create employee endpoint destructures managerId from body but doesn't validate it's a number if provided. Invalid managerId values could cause database errors."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 140,
+      "rule": "validation",
+      "message": "The create employee endpoint inserts an empty password_hash ('') for new employees. This creates accounts with no valid password, allowing potential unauthorized access."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 152,
+      "rule": "validation",
+      "message": "The create employee endpoint returns { id: userId, message: 'Employee created successfully' } but the spec requires the response to include the full employee object with all fields."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 10,
+      "rule": "logic",
+      "message": "The Pool is created at module load time with DATABASE_URL from environment. If DATABASE_URL is not set, the app will fail at runtime with a cryptic error. The app should validate required environment variables on startup."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 226,
+      "rule": "logic",
+      "message": "The seedDatabase function inserts users with a loop but doesn't handle the case where the database connection fails mid-seed. This could leave the database in a partially seeded state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 325,
+      "rule": "logic",
+      "message": "The employee insertion in seedDatabase uses a loop without transaction support. If one insertion fails, previous insertions won't be rolled back, leaving the database in an inconsistent state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 365,
+      "rule": "logic",
+      "message": "The leave_balances insertion in seedDatabase uses a loop without transaction support. If one insertion fails, previous insertions won't be rolled back, leaving the database in an inconsistent state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 52,
+      "rule": "logic",
+      "message": "The get all employees endpoint returns all employees without filtering by manager for MANAGER role. The spec requires managers to only see their direct reports."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 101,
+      "rule": "logic",
+      "message": "The employee access check uses employee.manager_id !== req.user!.id to deny access, but this logic is inverted. It should allow access when employee.manager_id === req.user!.id (manager accessing their direct report), not deny."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 114,
+      "rule": "validation",
+      "message": "The create employee endpoint destructures managerId from body but doesn't validate it's a number if provided. Invalid managerId values could cause database errors."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 140,
+      "rule": "validation",
+      "message": "The create employee endpoint inserts an empty password_hash ('') for new employees. This creates accounts with no valid password, allowing potential unauthorized access."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 152,
+      "rule": "validation",
+      "message": "The create employee endpoint returns { id: userId, message: 'Employee created successfully' } but the spec requires the response to include the full employee object with all fields."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 10,
+      "rule": "logic",
+      "message": "The Pool is created at module load time with DATABASE_URL from environment. If DATABASE_URL is not set, the app will fail at runtime with a cryptic error. The app should validate required environment variables on startup."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 226,
+      "rule": "logic",
+      "message": "The seedDatabase function inserts users with a loop but doesn't handle the case where the database connection fails mid-seed. This could leave the database in a partially seeded state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 325,
+      "rule": "logic",
+      "message": "The employee insertion in seedDatabase uses a loop without transaction support. If one insertion fails, previous insertions won't be rolled back, leaving the database in an inconsistent state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 365,
+      "rule": "logic",
+      "message": "The leave_balances insertion in seedDatabase uses a loop without transaction support. If one insertion fails, previous insertions won't be rolled back, leaving the database in an inconsistent state."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 52,
+      "rule": "logic",
+      "message": "The get all employees endpoint returns all employees without filtering by manager for MANAGER role. The spec requires managers to only see their direct reports."
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "bcryptjs",
+      "approved": true,
+      "reason": "Required for password hashing as per spec"
+    },
+    {
+      "name": "jsonwebtoken",
+      "approved": true,
+      "reason": "Required for JWT token generation and verification"
+    },
+    {
+      "name": "pg",
+      "approved": true,
+      "reason": "Required for PostgreSQL database access"
+    },
+    {
+      "name": "@types/bcryptjs",
+      "approved": true,
+      "reason": "Required TypeScript types for bcryptjs"
+    },
+    {
+      "name": "@types/jsonwebtoken",
+      "approved": true,
+      "reason": "Required TypeScript types for jsonwebtoken"
+    },
+    {
+      "name": "@types/express",
+      "approved": true,
+      "reason": "Required TypeScript types for Express"
+    },
+    {
+      "name": "@types/pg",
+      "approved": true,
+      "reason": "Required TypeScript types for pg"
+    },
+    {
+      "name": "@types/supertest",
+      "approved": true,
+      "reason": "Required TypeScript types for supertest testing"
+    },
+    {
+      "name": "jest",
+      "approved": true,
+      "reason": "Required test framework"
+    },
+    {
+      "name": "ts-jest",
+      "approved": true,
+      "reason": "Required for TypeScript test compilation"
+    },
+    {
+      "name": "ts-node",
+      "approved": true,
+      "reason": "Required for running TypeScript files"
+    },
+    {
+      "name": "jest-junit",
+      "approved": true,
+      "reason": "Required for JUnit test output format"
+    }
+  ]
+}
