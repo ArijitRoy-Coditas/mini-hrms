@@ -79,7 +79,7 @@ export async function login(req: Request, res: Response): Promise<void> {
   }
 
   try {
-    const result = await pool.query(
+    const result = await getPool().query(
       `SELECT id, email, password_hash, role, created_at FROM ${TABLES.USERS} WHERE email = $1`,
       [email]
     );
