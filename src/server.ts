@@ -1,7 +1,7 @@
 import express from 'express';
 import { Pool } from 'pg';
 import { MIGRATIONS, SEED_DATA, TABLES } from './schema';
-import { login, authenticate, authorize, AuthRequest, hashPassword, pool as authPool } from './auth';
+import { login, authenticate, authorize, AuthRequest, pool as authPool } from './auth';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
