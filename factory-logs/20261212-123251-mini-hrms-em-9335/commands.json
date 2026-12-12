@@ -1,0 +1,18 @@
+{
+  "install": [
+    "npm install --no-package-lock --no-audit --no-fund"
+  ],
+  "setup": null,
+  "build": null,
+  "typecheck": null,
+  "test": "npx jest --ci --reporters=default --reporters=jest-junit",
+  "test_single": "npx jest --ci --reporters=default --reporters=jest-junit {path}",
+  "lint": null,
+  "start": null,
+  "start_url": null,
+  "start_ready_regex": null,
+  "runner": "jest",
+  "standards": [],
+  "ui_auth": null,
+  "new_project": true
+}

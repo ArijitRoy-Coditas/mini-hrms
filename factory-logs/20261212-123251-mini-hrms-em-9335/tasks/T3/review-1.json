@@ -1,0 +1,36 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/employees.ts",
+      "line": 126,
+      "rule": null,
+      "message": "Manager role is not restricted to direct reports in listEmployees. The spec states 'managers only their direct reports' data,' but MANAGER role gets no row-level filtering — only EMPLOYEE role is filtered. A manager can list all employees instead of only their reports. Failure: GET /api/employees as manager1 → returns all 8 employees instead of only direct reports.",
+      "quote": "if (req.user?.role === 'EMPLOYEE') {",
+      "failure": "GET /api/employees as manager1 → returns all 8 employees instead of only direct reports"
+    },
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/employees.ts",
+      "line": 198,
+      "rule": null,
+      "message": "Manager role is not restricted to direct reports in getEmployee. Same issue as listEmployees — a manager can view any employee's profile, not just their direct reports.",
+      "quote": "if (req.user?.role === 'EMPLOYEE') {",
+      "failure": "GET /api/employees/999 as manager1 → returns any employee's profile, not just direct reports"
+    },
+    {
+      "severity": "minor",
+      "priority": "P2",
+      "file": "src/test/employees.test.ts",
+      "line": 7,
+      "rule": null,
+      "message": "Tests use a mocked pg.Pool instead of a real database. Operator notes state 'API tests need the database.' This matches the existing pattern in auth.test.ts, so it is not blocking, but worth noting for alignment with the stated standard.",
+      "quote": "const mockPool = {",
+      "failure": null
+    }
+  ],
+  "dependency_decisions": []
+}

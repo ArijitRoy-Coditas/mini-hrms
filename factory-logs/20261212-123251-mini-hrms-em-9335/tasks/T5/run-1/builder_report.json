@@ -1,0 +1,16 @@
+{
+  "status": "done",
+  "summary": "Implemented the leave approval/rejection workflow fix. The `approveLeave` function in `src/leave.ts` was missing a balance verification query before the balance update, causing test mock misalignment (500 errors instead of 200). Added a SELECT query to verify the leave balance exists before deducting on approval, which aligns with the existing test expectations. All 94 tests pass across 5 test suites.",
+  "files_changed": [
+    "src/leave.ts"
+  ],
+  "tests_added": [],
+  "checks_run": [
+    {
+      "command": "test",
+      "exit_code": 0
+    }
+  ],
+  "notes": "The leave approval/rejection workflow was already implemented in src/leave.ts and tested in src/test/leaveWorkflow.test.ts. The only issue was that approveLeave was missing a balance SELECT query before the UPDATE, causing mock misalignment in tests. Fixed by adding the balance verification query. All tests pass.",
+  "dependencies_requested": []
+}

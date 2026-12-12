@@ -1,0 +1,272 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Set up project skeleton, shared types, and database schema",
+      "kind": "contract",
+      "description": "Create the project structure with package.json, test configuration, shared TypeScript types for API requests/responses and domain models, and the database schema. Include a minimal passing test to verify the types and schema are correctly defined.",
+      "files_hint": [
+        "package.json",
+        "src/types.ts",
+        "src/schema.ts",
+        "src/test/types.test.ts"
+      ],
+      "depends_on": [],
+      "covers": [
+        "AC-0"
+      ],
+      "check": "test",
+      "parallel_safe": false
+    },
+    {
+      "id": "T2",
+      "title": "Implement authentication and role-based access control",
+      "kind": "feature",
+      "description": "Implement login API with JWT tokens, password hashing, and role-based middleware. Add tests for login success, invalid credentials, and role-based access control.",
+      "files_hint": [
+        "src/auth.ts",
+        "src/middleware.ts",
+        "src/test/auth.test.ts"
+      ],
+      "depends_on": [
+        "T1"
+      ],
+      "covers": [
+        "AC-1",
+        "AC-6"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T3",
+      "title": "Implement employee CRUD with deactivate functionality",
+      "kind": "feature",
+      "description": "Implement employee management APIs (list, search, filter, create, update, view, deactivate) with role-based access control. Add tests for admin operations and employee access restrictions.",
+      "files_hint": [
+        "src/employees.ts",
+        "src/test/employees.test.ts"
+      ],
+      "depends_on": [
+        "T2"
+      ],
+      "covers": [
+        "AC-1",
+        "AC-9",
+        "AC-16"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T4",
+      "title": "Implement leave balance and validation logic",
+      "kind": "feature",
+      "description": "Implement leave balance tracking (Casual:12, Sick:10, Earned:15), validation rules (date order, future dates, balance check, overlap detection), and leave request creation. Add unit tests for all validation rules.",
+      "files_hint": [
+        "src/leave.ts",
+        "src/test/leave.test.ts"
+      ],
+      "depends_on": [
+        "T2"
+      ],
+      "covers": [
+        "AC-2",
+        "AC-4",
+        "AC-5",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-17"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T5",
+      "title": "Implement leave approval/rejection workflow",
+      "kind": "feature",
+      "description": "Implement manager approval/rejection APIs with required comment for rejections, leave status updates, and balance deduction. Add tests for approval, rejection, and comment visibility.",
+      "files_hint": [
+        "src/leave.ts",
+        "src/test/leaveWorkflow.test.ts"
+      ],
+      "depends_on": [
+        "T4"
+      ],
+      "covers": [
+        "AC-3",
+        "AC-7",
+        "AC-18"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T6",
+      "title": "Implement leave cancellation and employee dashboard",
+      "kind": "feature",
+      "description": "Implement employee leave cancellation API and dashboard API showing remaining balances and leave history. Add tests for cancellation and dashboard data.",
+      "files_hint": [
+        "src/leave.ts",
+        "src/dashboard.ts",
+        "src/test/employeeDashboard.test.ts"
+      ],
+      "depends_on": [
+        "T5"
+      ],
+      "covers": [
+        "AC-8",
+        "AC-13"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T7",
+      "title": "Implement manager dashboard and leave request list",
+      "kind": "feature",
+      "description": "Implement manager dashboard API showing pending leave requests from direct reports. Add tests for manager dashboard data.",
+      "files_hint": [
+        "src/dashboard.ts",
+        "src/test/managerDashboard.test.ts"
+      ],
+      "depends_on": [
+        "T6"
+      ],
+      "covers": [
+        "AC-2",
+        "AC-14"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T8",
+      "title": "Implement admin dashboard and employee on leave tracking",
+      "kind": "feature",
+      "description": "Implement admin dashboard API showing total active employees and employees on leave today. Add tests for admin dashboard data.",
+      "files_hint": [
+        "src/dashboard.ts",
+        "src/test/adminDashboard.test.ts"
+      ],
+      "depends_on": [
+        "T7"
+      ],
+      "covers": [
+        "AC-15"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T9",
+      "title": "Seed database with initial users and test data",
+      "kind": "feature",
+      "description": "Create database seeder script to populate 1 admin, 2 managers, and 5 employees with appropriate relationships and leave balances. Add tests to verify seeded data.",
+      "files_hint": [
+        "src/seeder.ts",
+        "src/test/seeder.test.ts"
+      ],
+      "depends_on": [
+        "T3",
+        "T4"
+      ],
+      "covers": [
+        "AC-19"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T10",
+      "title": "Create UI components for login, employee management, and leave workflows",
+      "kind": "feature",
+      "description": "Create responsive UI components for login, employee list (with search/filter), leave application, and leave approval/rejection forms. Add tests for UI components.",
+      "files_hint": [
+        "src/ui/login.tsx",
+        "src/ui/employees.tsx",
+        "src/ui/leave.tsx",
+        "src/test/ui.test.tsx"
+      ],
+      "depends_on": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "covers": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "AC-13",
+        "AC-14",
+        "AC-15"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T11",
+      "title": "Implement dashboard UI components for all roles",
+      "kind": "feature",
+      "description": "Create dashboard UI components for employee (balance + history), manager (pending requests), and admin (active employees + on leave). Add tests for dashboard UI components.",
+      "files_hint": [
+        "src/ui/dashboard.tsx",
+        "src/test/dashboardUI.test.tsx"
+      ],
+      "depends_on": [
+        "T9",
+        "T10"
+      ],
+      "covers": [
+        "AC-13",
+        "AC-14",
+        "AC-15"
+      ],
+      "check": "test",
+      "parallel_safe": true
+    },
+    {
+      "id": "T12",
+      "title": "Run full test suite and verify all acceptance criteria",
+      "kind": "test",
+      "description": "Run the complete test suite to verify all acceptance criteria are met and existing tests continue to pass. Fix any failing tests or missing implementations.",
+      "files_hint": [
+        "src/test/all.test.ts"
+      ],
+      "depends_on": [
+        "T11"
+      ],
+      "covers": [
+        "AC-0",
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-18",
+        "AC-19",
+        "AC-20"
+      ],
+      "check": "test",
+      "parallel_safe": false
+    }
+  ]
+}
