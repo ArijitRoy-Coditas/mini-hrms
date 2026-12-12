@@ -82,23 +82,6 @@ describe('Employee Leave Cancellation and Dashboard', () => {
   };
 
   beforeAll(async () => {
-    // Get admin token
-    const adminPassword = 'adminpassword123';
-    const adminHash = await hashPassword(adminPassword);
-
-    (mockPool.query as jest.Mock).mockResolvedValueOnce(mockQuery([{
-      id: 1,
-      email: 'admin@company.com',
-      password_hash: adminHash,
-      role: 'ADMIN',
-      created_at: new Date().toISOString(),
-    }]));
-
-    const adminLoginRes = await request(app)
-      .post('/api/login')
-      .send({ email: 'admin@company.com', password: adminPassword });
-    adminToken = adminLoginRes.body.token;
-
     // Get manager token
     const managerPassword = 'managerpassword123';
     const managerHash = await hashPassword(managerPassword);
