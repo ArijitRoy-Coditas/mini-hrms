@@ -1,61 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="94" failures="0" errors="0" time="6.323">
-  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:14:29" time="3.441" tests="19">
-    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.012">
+<testsuites name="jest tests" tests="94" failures="0" errors="0" time="6.162">
+  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:15:04" time="3.871" tests="19">
+    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.013">
     </testcase>
     <testcase classname="Types Employee interface should have correct structure" name="Types Employee interface should have correct structure" time="0.001">
     </testcase>
     <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Leave types should define valid leave types" name="Types Leave types should define valid leave types" time="0.004">
+    <testcase classname="Types Leave types should define valid leave types" name="Types Leave types should define valid leave types" time="0.001">
     </testcase>
-    <testcase classname="Types Leave status should define valid leave statuses" name="Types Leave status should define valid leave statuses" time="0">
+    <testcase classname="Types Leave status should define valid leave statuses" name="Types Leave status should define valid leave statuses" time="0.001">
     </testcase>
-    <testcase classname="Types Create employee request should have correct structure" name="Types Create employee request should have correct structure" time="0">
+    <testcase classname="Types Create employee request should have correct structure" name="Types Create employee request should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0.003">
+    <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0">
     </testcase>
-    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0.001">
+    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0">
     </testcase>
     <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0">
     </testcase>
-    <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0.001">
+    <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0">
     </testcase>
-    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0.001">
+    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0">
     </testcase>
     <testcase classname="Schema Employees table should have correct columns" name="Schema Employees table should have correct columns" time="0">
     </testcase>
-    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.008">
+    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0.001">
+    <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0.002">
     </testcase>
-    <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0">
+    <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have managers" name="Schema Seed data should have managers" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0.001">
+    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0">
     </testcase>
     <testcase classname="Schema Schema version should be defined" name="Schema Schema version should be defined" time="0">
     </testcase>
   </testsuite>
-  <testsuite name="Leave validation logic" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:14:29" time="3.879" tests="24">
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" time="0.014">
+  <testsuite name="Leave validation logic" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:15:04" time="4.344" tests="24">
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" time="0.016">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid type" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid type" time="0.001">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing start date" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing start date" time="0">
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing start date" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing start date" time="0.001">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid start date format" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid start date format" time="0">
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid start date format" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid start date format" time="0.001">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing end date" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing end date" time="0.001">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid end date format" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid end date format" time="0.001">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing reason" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing reason" time="0.001">
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing reason" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing reason" time="0">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" time="0.002">
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" time="0.001">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Date order validation should return error when end date is before start date" name="Leave validation logic validateLeaveApplication Date order validation should return error when end date is before start date" time="0.001">
     </testcase>
@@ -67,67 +67,67 @@
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Future date validation should allow start date today" name="Leave validation logic validateLeaveApplication Future date validation should allow start date today" time="0">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" name="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" time="0.001">
+    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" name="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" time="0">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid CASUAL leave application" name="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid CASUAL leave application" time="0">
+    <testcase classname="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid CASUAL leave application" name="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid CASUAL leave application" time="0.001">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid SICK leave application" name="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid SICK leave application" time="0">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid EARNED leave application" name="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid EARNED leave application" time="0">
     </testcase>
-    <testcase classname="Leave validation logic calculateLeaveDays should return 1 for same-day leave" name="Leave validation logic calculateLeaveDays should return 1 for same-day leave" time="0.001">
+    <testcase classname="Leave validation logic calculateLeaveDays should return 1 for same-day leave" name="Leave validation logic calculateLeaveDays should return 1 for same-day leave" time="0">
     </testcase>
     <testcase classname="Leave validation logic calculateLeaveDays should return 2 for two consecutive days" name="Leave validation logic calculateLeaveDays should return 2 for two consecutive days" time="0">
     </testcase>
-    <testcase classname="Leave validation logic calculateLeaveDays should return 5 for Monday to Friday" name="Leave validation logic calculateLeaveDays should return 5 for Monday to Friday" time="0.001">
+    <testcase classname="Leave validation logic calculateLeaveDays should return 5 for Monday to Friday" name="Leave validation logic calculateLeaveDays should return 5 for Monday to Friday" time="0">
     </testcase>
-    <testcase classname="Leave validation logic calculateLeaveDays should return 3 for Wednesday to Friday" name="Leave validation logic calculateLeaveDays should return 3 for Wednesday to Friday" time="0">
+    <testcase classname="Leave validation logic calculateLeaveDays should return 3 for Wednesday to Friday" name="Leave validation logic calculateLeaveDays should return 3 for Wednesday to Friday" time="0.001">
     </testcase>
-    <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define CASUAL leave total as 12" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define CASUAL leave total as 12" time="0.001">
+    <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define CASUAL leave total as 12" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define CASUAL leave total as 12" time="0">
     </testcase>
     <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define SICK leave total as 10" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define SICK leave total as 10" time="0">
     </testcase>
     <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define EARNED leave total as 15" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define EARNED leave total as 15" time="0">
     </testcase>
   </testsuite>
-  <testsuite name="Leave Approval/Rejection Workflow" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:14:29" time="5.383" tests="17">
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" time="0.009">
+  <testsuite name="Leave Approval/Rejection Workflow" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:15:04" time="5.27" tests="17">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" time="0.008">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 403 if manager is not the employee&apos;s manager" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 403 if manager is not the employee&apos;s manager" time="0.004">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" time="0.002">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" time="0.003">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" time="0.002">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" time="0.003">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" time="0.004">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" time="0.003">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should reject a PENDING leave request with a comment" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should reject a PENDING leave request with a comment" time="0.005">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" time="0.002">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" time="0.003">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" time="0.002">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 404 if leave request not found for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 404 if leave request not found for rejection" time="0.002">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should not deduct balance on rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should not deduct balance on rejection" time="0.002">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" time="0.003">
+    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" time="0.001">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" time="0.003">
+    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" time="0.001">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" name="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" time="0.002">
+    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" name="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" time="0.003">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated approval request" name="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated approval request" time="0.002">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" name="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" name="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" time="0.002">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to approve leave" name="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to approve leave" time="0.002">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to reject leave" name="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to reject leave" time="0.002">
     </testcase>
   </testsuite>
-  <testsuite name="Employee Management API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:14:29" time="5.535" tests="23">
-    <testcase classname="Employee Management API GET /api/employees - List employees should return paginated employee list for ADMIN" name="Employee Management API GET /api/employees - List employees should return paginated employee list for ADMIN" time="0.01">
+  <testsuite name="Employee Management API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:15:04" time="5.273" tests="23">
+    <testcase classname="Employee Management API GET /api/employees - List employees should return paginated employee list for ADMIN" name="Employee Management API GET /api/employees - List employees should return paginated employee list for ADMIN" time="0.009">
     </testcase>
     <testcase classname="Employee Management API GET /api/employees - List employees should allow MANAGER to list employees" name="Employee Management API GET /api/employees - List employees should allow MANAGER to list employees" time="0.003">
     </testcase>
@@ -137,7 +137,7 @@
     </testcase>
     <testcase classname="Employee Management API GET /api/employees - List employees should filter by department" name="Employee Management API GET /api/employees - List employees should filter by department" time="0.004">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees - List employees should return 401 for missing token" name="Employee Management API GET /api/employees - List employees should return 401 for missing token" time="0.002">
+    <testcase classname="Employee Management API GET /api/employees - List employees should return 401 for missing token" name="Employee Management API GET /api/employees - List employees should return 401 for missing token" time="0.003">
     </testcase>
     <testcase classname="Employee Management API GET /api/employees/:id - View employee should return employee details for ADMIN" name="Employee Management API GET /api/employees/:id - View employee should return employee details for ADMIN" time="0.003">
     </testcase>
@@ -147,55 +147,55 @@
     </testcase>
     <testcase classname="Employee Management API GET /api/employees/:id - View employee should deny EMPLOYEE access to another employee profile (404)" name="Employee Management API GET /api/employees/:id - View employee should deny EMPLOYEE access to another employee profile (404)" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" name="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" time="0.003">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" name="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" name="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" time="0.001">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" name="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" time="0.003">
     </testcase>
     <testcase classname="Employee Management API POST /api/employees - Create employee should return 400 for duplicate email" name="Employee Management API POST /api/employees - Create employee should return 400 for duplicate email" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" time="0.002">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" time="0.001">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" time="0.001">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" name="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" time="0.002">
+    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" name="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" time="0.005">
     </testcase>
     <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should return 404 for non-existent employee" name="Employee Management API PUT /api/employees/:id - Update employee should return 404 for non-existent employee" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" name="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" time="0.002">
+    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" name="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" time="0.003">
     </testcase>
     <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deactivate an employee as ADMIN" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deactivate an employee as ADMIN" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" time="0.004">
+    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 400 for already inactive employee" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 400 for already inactive employee" time="0.002">
+    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 400 for already inactive employee" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 400 for already inactive employee" time="0.001">
     </testcase>
-    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" time="0.001">
+    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" time="0.002">
     </testcase>
     <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny MANAGER access to deactivate employee (403)" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny MANAGER access to deactivate employee (403)" time="0.001">
     </testcase>
   </testsuite>
-  <testsuite name="Authentication API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:14:29" time="5.575" tests="11">
-    <testcase classname="Authentication API POST /api/login should login successfully with valid credentials" name="Authentication API POST /api/login should login successfully with valid credentials" time="0.249">
+  <testsuite name="Authentication API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:15:04" time="5.453" tests="11">
+    <testcase classname="Authentication API POST /api/login should login successfully with valid credentials" name="Authentication API POST /api/login should login successfully with valid credentials" time="0.285">
     </testcase>
-    <testcase classname="Authentication API POST /api/login should return 401 for invalid password" name="Authentication API POST /api/login should return 401 for invalid password" time="0.21">
+    <testcase classname="Authentication API POST /api/login should return 401 for invalid password" name="Authentication API POST /api/login should return 401 for invalid password" time="0.214">
     </testcase>
-    <testcase classname="Authentication API POST /api/login should return 401 for non-existent user" name="Authentication API POST /api/login should return 401 for non-existent user" time="0.005">
+    <testcase classname="Authentication API POST /api/login should return 401 for non-existent user" name="Authentication API POST /api/login should return 401 for non-existent user" time="0.003">
     </testcase>
-    <testcase classname="Authentication API POST /api/login should return 400 for missing email or password" name="Authentication API POST /api/login should return 400 for missing email or password" time="0.004">
+    <testcase classname="Authentication API POST /api/login should return 400 for missing email or password" name="Authentication API POST /api/login should return 400 for missing email or password" time="0.003">
     </testcase>
-    <testcase classname="Authentication API Role-based access control should allow ADMIN to access admin dashboard" name="Authentication API Role-based access control should allow ADMIN to access admin dashboard" time="0.006">
+    <testcase classname="Authentication API Role-based access control should allow ADMIN to access admin dashboard" name="Authentication API Role-based access control should allow ADMIN to access admin dashboard" time="0.003">
     </testcase>
-    <testcase classname="Authentication API Role-based access control should deny EMPLOYEE access to admin dashboard (403)" name="Authentication API Role-based access control should deny EMPLOYEE access to admin dashboard (403)" time="0.003">
+    <testcase classname="Authentication API Role-based access control should deny EMPLOYEE access to admin dashboard (403)" name="Authentication API Role-based access control should deny EMPLOYEE access to admin dashboard (403)" time="0.002">
     </testcase>
-    <testcase classname="Authentication API Role-based access control should allow ADMIN and MANAGER to access manager dashboard" name="Authentication API Role-based access control should allow ADMIN and MANAGER to access manager dashboard" time="0.004">
+    <testcase classname="Authentication API Role-based access control should allow ADMIN and MANAGER to access manager dashboard" name="Authentication API Role-based access control should allow ADMIN and MANAGER to access manager dashboard" time="0.003">
     </testcase>
     <testcase classname="Authentication API Role-based access control should deny EMPLOYEE access to manager dashboard (403)" name="Authentication API Role-based access control should deny EMPLOYEE access to manager dashboard (403)" time="0.002">
     </testcase>
-    <testcase classname="Authentication API Role-based access control should allow all authenticated roles to access employee profile" name="Authentication API Role-based access control should allow all authenticated roles to access employee profile" time="0.002">
+    <testcase classname="Authentication API Role-based access control should allow all authenticated roles to access employee profile" name="Authentication API Role-based access control should allow all authenticated roles to access employee profile" time="0.001">
     </testcase>
     <testcase classname="Authentication API Role-based access control should return 401 for missing token" name="Authentication API Role-based access control should return 401 for missing token" time="0.002">
     </testcase>
-    <testcase classname="Authentication API Role-based access control should return 401 for invalid token" name="Authentication API Role-based access control should return 401 for invalid token" time="0.003">
+    <testcase classname="Authentication API Role-based access control should return 401 for invalid token" name="Authentication API Role-based access control should return 401 for invalid token" time="0.001">
     </testcase>
   </testsuite>
 </testsuites>
