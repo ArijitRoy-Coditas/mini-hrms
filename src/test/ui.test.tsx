@@ -146,7 +146,9 @@ describe('Login UI Component', () => {
 
   describe('setLoginError', () => {
     it('should set errors and stop loading', () => {
-      const errors = [{ field: 'email', message: 'Invalid email' }];
+      const errors: { field: 'email' | 'password' | 'server'; message: string }[] = [
+        { field: 'email', message: 'Invalid email' },
+      ];
       const state = setLoginError(setLoginLoading(initialLoginState, true), errors);
       expect(state.errors).toEqual(errors);
       expect(state.isLoading).toBe(false);
