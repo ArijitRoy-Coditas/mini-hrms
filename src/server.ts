@@ -67,6 +67,13 @@ async function initializeDatabase(): Promise<void> {
 // Public login route
 app.post('/api/login', login);
 
+// Employee management routes (ADMIN only)
+app.get('/api/employees', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), listEmployees);
+app.get('/api/employees/:id', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), getEmployee);
+app.post('/api/employees', authenticate, requireAdmin, createEmployee);
+app.put('/api/employees/:id', authenticate, requireAdmin, updateEmployee);
+app.delete('/api/employees/:id', authenticate, requireAdmin, deactivateEmployee);
+
 // Protected routes - example: admin-only route
 app.get('/api/admin/dashboard', authenticate, authorize('ADMIN'), (req: AuthRequest, res: Response) => {
   res.json({ message: 'Admin dashboard data', user: req.user });
