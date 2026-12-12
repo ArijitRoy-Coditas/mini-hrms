@@ -295,9 +295,9 @@ describe('Employee Management UI Component', () => {
 
   describe('filterEmployees', () => {
     const employees = [
-      { ...mockEmployee, id: 1, fullName: 'John Doe', department: 'Engineering' },
-      { ...mockEmployee, id: 2, fullName: 'Jane Smith', department: 'Sales' },
-      { ...mockEmployee, id: 3, fullName: 'Bob Wilson', department: 'Engineering' },
+      { ...mockEmployee, id: 1, fullName: 'John Doe', email: 'john.doe@company.com', department: 'Engineering' },
+      { ...mockEmployee, id: 2, fullName: 'Jane Smith', email: 'jane.smith@company.com', department: 'Sales' },
+      { ...mockEmployee, id: 3, fullName: 'Bob Wilson', email: 'bob.wilson@company.com', department: 'Engineering' },
     ];
 
     it('should return all employees when no filters applied', () => {
