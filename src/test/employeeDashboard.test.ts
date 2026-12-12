@@ -30,7 +30,6 @@ function mockQuery(rows: any, rowCount?: number) {
 }
 
 describe('Employee Leave Cancellation and Dashboard', () => {
-  let adminToken: string;
   let managerToken: string;
   let employeeToken: string;
 
