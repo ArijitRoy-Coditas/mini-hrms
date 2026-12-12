@@ -1,49 +1,227 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="188" failures="5" errors="0" time="8.366">
-  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:18" time="3.72" tests="19">
-    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.008">
+<testsuites name="jest tests" tests="188" failures="0" errors="0" time="9.244">
+  <testsuite name="Types" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:57" time="4.437" tests="19">
+    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.013">
     </testcase>
     <testcase classname="Types Employee interface should have correct structure" name="Types Employee interface should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0">
+    <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0.006">
     </testcase>
-    <testcase classname="Types Leave types should define valid leave types" name="Types Leave types should define valid leave types" time="0.001">
+    <testcase classname="Types Leave types should define valid leave types" name="Types Leave types should define valid leave types" time="0">
     </testcase>
     <testcase classname="Types Leave status should define valid leave statuses" name="Types Leave status should define valid leave statuses" time="0.001">
     </testcase>
-    <testcase classname="Types Create employee request should have correct structure" name="Types Create employee request should have correct structure" time="0.001">
+    <testcase classname="Types Create employee request should have correct structure" name="Types Create employee request should have correct structure" time="0.004">
     </testcase>
     <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0.001">
     </testcase>
-    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0.001">
+    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0.003">
     </testcase>
     <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0.001">
     </testcase>
     <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0.001">
     </testcase>
-    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0">
+    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0.011">
     </testcase>
-    <testcase classname="Schema Employees table should have correct columns" name="Schema Employees table should have correct columns" time="0">
+    <testcase classname="Schema Employees table should have correct columns" name="Schema Employees table should have correct columns" time="0.002">
     </testcase>
-    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.004">
+    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.024">
     </testcase>
     <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0.001">
+    <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0">
+    <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0.001">
     </testcase>
     <testcase classname="Schema Seed data should have managers" name="Schema Seed data should have managers" time="0">
     </testcase>
-    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0.002">
+    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0">
     </testcase>
     <testcase classname="Schema Schema version should be defined" name="Schema Schema version should be defined" time="0">
     </testcase>
   </testsuite>
-  <testsuite name="Leave validation logic" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:18" time="3.94" tests="24">
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" time="0.009">
+  <testsuite name="Login UI Component" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:57" time="4.475" tests="88">
+    <testcase classname="Login UI Component initialLoginState should have empty form data" name="Login UI Component initialLoginState should have empty form data" time="0.023">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid type" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid type" time="0.001">
+    <testcase classname="Login UI Component initialLoginState should have no errors" name="Login UI Component initialLoginState should have no errors" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component initialLoginState should not be loading" name="Login UI Component initialLoginState should not be loading" time="0">
+    </testcase>
+    <testcase classname="Login UI Component initialLoginState should not be authenticated" name="Login UI Component initialLoginState should not be authenticated" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component initialLoginState should have no token" name="Login UI Component initialLoginState should have no token" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component initialLoginState should have no user" name="Login UI Component initialLoginState should have no user" time="0">
+    </testcase>
+    <testcase classname="Login UI Component validateLoginForm should return no errors for valid login form" name="Login UI Component validateLoginForm should return no errors for valid login form" time="0">
+    </testcase>
+    <testcase classname="Login UI Component validateLoginForm should return error for missing email" name="Login UI Component validateLoginForm should return error for missing email" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component validateLoginForm should return error for missing password" name="Login UI Component validateLoginForm should return error for missing password" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component validateLoginForm should return errors for both missing fields" name="Login UI Component validateLoginForm should return errors for both missing fields" time="0.002">
+    </testcase>
+    <testcase classname="Login UI Component updateLoginField should update email field" name="Login UI Component updateLoginField should update email field" time="0">
+    </testcase>
+    <testcase classname="Login UI Component updateLoginField should update password field" name="Login UI Component updateLoginField should update password field" time="0">
+    </testcase>
+    <testcase classname="Login UI Component updateLoginField should clear errors for the updated field" name="Login UI Component updateLoginField should clear errors for the updated field" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component setLoginLoading should set loading state" name="Login UI Component setLoginLoading should set loading state" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component setLoginLoading should unset loading state" name="Login UI Component setLoginLoading should unset loading state" time="0">
+    </testcase>
+    <testcase classname="Login UI Component setLoginError should set errors and stop loading" name="Login UI Component setLoginError should set errors and stop loading" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component setLoginSuccess should set authentication success state" name="Login UI Component setLoginSuccess should set authentication success state" time="0.002">
+    </testcase>
+    <testcase classname="Login UI Component logout should reset to initial state" name="Login UI Component logout should reset to initial state" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component loginFields should define email and password fields" name="Login UI Component loginFields should define email and password fields" time="0.001">
+    </testcase>
+    <testcase classname="Login UI Component loginFields should mark both fields as required" name="Login UI Component loginFields should mark both fields as required" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty employees list" name="Employee Management UI Component initialEmployeeListState should have empty employees list" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty filtered employees" name="Employee Management UI Component initialEmployeeListState should have empty filtered employees" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty search term" name="Employee Management UI Component initialEmployeeListState should have empty search term" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty department filter" name="Employee Management UI Component initialEmployeeListState should have empty department filter" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component initialEmployeeListState should not show add or edit forms" name="Employee Management UI Component initialEmployeeListState should not show add or edit forms" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component validateEmployeeForm should return no errors for valid employee form" name="Employee Management UI Component validateEmployeeForm should return no errors for valid employee form" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component validateEmployeeForm should return error for missing full name" name="Employee Management UI Component validateEmployeeForm should return error for missing full name" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component validateEmployeeForm should return error for invalid date format" name="Employee Management UI Component validateEmployeeForm should return error for invalid date format" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component validateEmployeeForm should return errors for all missing fields" name="Employee Management UI Component validateEmployeeForm should return errors for all missing fields" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component filterEmployees should return all employees when no filters applied" name="Employee Management UI Component filterEmployees should return all employees when no filters applied" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component filterEmployees should filter by search term" name="Employee Management UI Component filterEmployees should filter by search term" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component filterEmployees should filter by department" name="Employee Management UI Component filterEmployees should filter by department" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component filterEmployees should filter by both search and department" name="Employee Management UI Component filterEmployees should filter by both search and department" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component filterEmployees should be case-insensitive for search" name="Employee Management UI Component filterEmployees should be case-insensitive for search" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component setSearchTerm should update search term and filter employees" name="Employee Management UI Component setSearchTerm should update search term and filter employees" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component setDepartmentFilter should update department filter and filter employees" name="Employee Management UI Component setDepartmentFilter should update department filter and filter employees" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component updateEmployeeField should update a form field" name="Employee Management UI Component updateEmployeeField should update a form field" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component updateEmployeeField should clear errors for the updated field" name="Employee Management UI Component updateEmployeeField should clear errors for the updated field" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component setEmployees should set employees and pagination" name="Employee Management UI Component setEmployees should set employees and pagination" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component selectEmployee should select an employee" name="Employee Management UI Component selectEmployee should select an employee" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component selectEmployee should clear selected employee when null" name="Employee Management UI Component selectEmployee should clear selected employee when null" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component openAddForm should open add form with empty data" name="Employee Management UI Component openAddForm should open add form with empty data" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component openEditForm should open edit form with employee data" name="Employee Management UI Component openEditForm should open edit form with employee data" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component closeForms should close add and edit forms" name="Employee Management UI Component closeForms should close add and edit forms" time="0">
+    </testcase>
+    <testcase classname="Employee Management UI Component toCreateEmployeeRequest should convert form data to create request" name="Employee Management UI Component toCreateEmployeeRequest should convert form data to create request" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component toUpdateEmployeeRequest should convert form data to update request with only non-empty fields" name="Employee Management UI Component toUpdateEmployeeRequest should convert form data to update request with only non-empty fields" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component employeeFields should define all required fields" name="Employee Management UI Component employeeFields should define all required fields" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component employeeFields should include fullName, email, and department fields" name="Employee Management UI Component employeeFields should include fullName, email, and department fields" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component employeeColumns should define table columns" name="Employee Management UI Component employeeColumns should define table columns" time="0.001">
+    </testcase>
+    <testcase classname="Employee Management UI Component DEPARTMENTS should include common departments" name="Employee Management UI Component DEPARTMENTS should include common departments" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component initialLeaveState should have empty application form" name="Leave Management UI Component initialLeaveState should have empty application form" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component initialLeaveState should have no application errors" name="Leave Management UI Component initialLeaveState should have no application errors" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component initialLeaveState should have empty balances" name="Leave Management UI Component initialLeaveState should have empty balances" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component initialLeaveState should have no selected request" name="Leave Management UI Component initialLeaveState should have no selected request" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component initialLeaveState should not show action modal" name="Leave Management UI Component initialLeaveState should not show action modal" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return no errors for valid leave application" name="Leave Management UI Component validateLeaveApplicationForm should return no errors for valid leave application" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for missing type" name="Leave Management UI Component validateLeaveApplicationForm should return error for missing type" time="0.031">
+    </testcase>
+    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for missing start date" name="Leave Management UI Component validateLeaveApplicationForm should return error for missing start date" time="0.004">
+    </testcase>
+    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for end date before start date" name="Leave Management UI Component validateLeaveApplicationForm should return error for end date before start date" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for missing reason" name="Leave Management UI Component validateLeaveApplicationForm should return error for missing reason" time="0.01">
+    </testcase>
+    <testcase classname="Leave Management UI Component validateLeaveActionForm should return no errors for approve action without comment" name="Leave Management UI Component validateLeaveActionForm should return no errors for approve action without comment" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component validateLeaveActionForm should return error for reject action without comment" name="Leave Management UI Component validateLeaveActionForm should return error for reject action without comment" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component calculateLeaveDays should return 1 for same-day leave" name="Leave Management UI Component calculateLeaveDays should return 1 for same-day leave" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component calculateLeaveDays should return 2 for two consecutive days" name="Leave Management UI Component calculateLeaveDays should return 2 for two consecutive days" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component calculateLeaveDays should return 5 for Monday to Friday" name="Leave Management UI Component calculateLeaveDays should return 5 for Monday to Friday" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component hasOverlap should detect overlap with existing request" name="Leave Management UI Component hasOverlap should detect overlap with existing request" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component hasOverlap should not detect overlap for non-overlapping dates" name="Leave Management UI Component hasOverlap should not detect overlap for non-overlapping dates" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component hasOverlap should detect overlap at boundary (start date equals existing end)" name="Leave Management UI Component hasOverlap should detect overlap at boundary (start date equals existing end)" time="0.013">
+    </testcase>
+    <testcase classname="Leave Management UI Component hasOverlap should detect overlap at boundary (end date equals existing start)" name="Leave Management UI Component hasOverlap should detect overlap at boundary (end date equals existing start)" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component getBalanceError should return null when balance is sufficient" name="Leave Management UI Component getBalanceError should return null when balance is sufficient" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component getBalanceError should return error when balance is insufficient" name="Leave Management UI Component getBalanceError should return error when balance is insufficient" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component getBalanceError should return error when no balance found for type" name="Leave Management UI Component getBalanceError should return error when no balance found for type" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component updateLeaveApplicationField should update a form field" name="Leave Management UI Component updateLeaveApplicationField should update a form field" time="0.006">
+    </testcase>
+    <testcase classname="Leave Management UI Component updateLeaveApplicationField should clear errors for the updated field" name="Leave Management UI Component updateLeaveApplicationField should clear errors for the updated field" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component updateLeaveActionField should update action form field" name="Leave Management UI Component updateLeaveActionField should update action form field" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component setLeaveBalances should set balances and stop loading" name="Leave Management UI Component setLeaveBalances should set balances and stop loading" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component setLeaveRequests should set requests and filter pending" name="Leave Management UI Component setLeaveRequests should set requests and filter pending" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component selectLeaveRequest should select a request and show action modal" name="Leave Management UI Component selectLeaveRequest should select a request and show action modal" time="0.011">
+    </testcase>
+    <testcase classname="Leave Management UI Component selectLeaveRequest should close modal when null is passed" name="Leave Management UI Component selectLeaveRequest should close modal when null is passed" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component closeActionModal should close action modal and reset state" name="Leave Management UI Component closeActionModal should close action modal and reset state" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component LEAVE_TYPES should define all three leave types" name="Leave Management UI Component LEAVE_TYPES should define all three leave types" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component LEAVE_TYPES should have correct annual totals" name="Leave Management UI Component LEAVE_TYPES should have correct annual totals" time="0.002">
+    </testcase>
+    <testcase classname="Leave Management UI Component LEAVE_STATUS_CONFIG should define config for all leave statuses" name="Leave Management UI Component LEAVE_STATUS_CONFIG should define config for all leave statuses" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component LEAVE_STATUS_CONFIG should have label and color for each status" name="Leave Management UI Component LEAVE_STATUS_CONFIG should have label and color for each status" time="0.021">
+    </testcase>
+    <testcase classname="Leave Management UI Component leaveApplicationFields should define all application fields" name="Leave Management UI Component leaveApplicationFields should define all application fields" time="0.005">
+    </testcase>
+    <testcase classname="Leave Management UI Component leaveActionFields should define comment field" name="Leave Management UI Component leaveActionFields should define comment field" time="0">
+    </testcase>
+    <testcase classname="Leave Management UI Component leaveRequestColumns should define table columns" name="Leave Management UI Component leaveRequestColumns should define table columns" time="0.001">
+    </testcase>
+    <testcase classname="Leave Management UI Component leaveBalanceColumns should define balance table columns" name="Leave Management UI Component leaveBalanceColumns should define balance table columns" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="Leave validation logic" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:57" time="4.559" tests="24">
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing type" time="0.006">
+    </testcase>
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid type" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for invalid type" time="0">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing start date" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing start date" time="0">
     </testcase>
@@ -55,19 +233,19 @@
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing reason" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for missing reason" time="0">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" time="0">
+    <testcase classname="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" name="Leave validation logic validateLeaveApplication Missing or invalid fields should return errors for all missing fields" time="0.002">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Date order validation should return error when end date is before start date" name="Leave validation logic validateLeaveApplication Date order validation should return error when end date is before start date" time="0.001">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Date order validation should allow end date equal to start date" name="Leave validation logic validateLeaveApplication Date order validation should allow end date equal to start date" time="0.001">
+    <testcase classname="Leave validation logic validateLeaveApplication Date order validation should allow end date equal to start date" name="Leave validation logic validateLeaveApplication Date order validation should allow end date equal to start date" time="0">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Date order validation should allow end date after start date" name="Leave validation logic validateLeaveApplication Date order validation should allow end date after start date" time="0">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should return error when start date is in the past" name="Leave validation logic validateLeaveApplication Future date validation should return error when start date is in the past" time="0.001">
+    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should return error when start date is in the past" name="Leave validation logic validateLeaveApplication Future date validation should return error when start date is in the past" time="0">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should allow start date today" name="Leave validation logic validateLeaveApplication Future date validation should allow start date today" time="0">
+    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should allow start date today" name="Leave validation logic validateLeaveApplication Future date validation should allow start date today" time="0.001">
     </testcase>
-    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" name="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" time="0.001">
+    <testcase classname="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" name="Leave validation logic validateLeaveApplication Future date validation should allow start date in the future" time="0">
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid CASUAL leave application" name="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid CASUAL leave application" time="0">
     </testcase>
@@ -75,9 +253,9 @@
     </testcase>
     <testcase classname="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid EARNED leave application" name="Leave validation logic validateLeaveApplication Valid application should return no errors for a valid EARNED leave application" time="0">
     </testcase>
-    <testcase classname="Leave validation logic calculateLeaveDays should return 1 for same-day leave" name="Leave validation logic calculateLeaveDays should return 1 for same-day leave" time="0">
+    <testcase classname="Leave validation logic calculateLeaveDays should return 1 for same-day leave" name="Leave validation logic calculateLeaveDays should return 1 for same-day leave" time="0.001">
     </testcase>
-    <testcase classname="Leave validation logic calculateLeaveDays should return 2 for two consecutive days" name="Leave validation logic calculateLeaveDays should return 2 for two consecutive days" time="0.001">
+    <testcase classname="Leave validation logic calculateLeaveDays should return 2 for two consecutive days" name="Leave validation logic calculateLeaveDays should return 2 for two consecutive days" time="0">
     </testcase>
     <testcase classname="Leave validation logic calculateLeaveDays should return 5 for Monday to Friday" name="Leave validation logic calculateLeaveDays should return 5 for Monday to Friday" time="0">
     </testcase>
@@ -85,384 +263,101 @@
     </testcase>
     <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define CASUAL leave total as 12" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define CASUAL leave total as 12" time="0">
     </testcase>
-    <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define SICK leave total as 10" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define SICK leave total as 10" time="0.001">
+    <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define SICK leave total as 10" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define SICK leave total as 10" time="0">
     </testcase>
     <testcase classname="Leave validation logic LEAVE_BALANCE_DEFAULTS should define EARNED leave total as 15" name="Leave validation logic LEAVE_BALANCE_DEFAULTS should define EARNED leave total as 15" time="0">
     </testcase>
   </testsuite>
-  <testsuite name="Login UI Component" errors="0" failures="5" skipped="0" timestamp="2026-12-12T10:28:18" time="4.463" tests="88">
-    <testcase classname="Login UI Component initialLoginState should have empty form data" name="Login UI Component initialLoginState should have empty form data" time="0.011">
+  <testsuite name="Leave Approval/Rejection Workflow" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:57" time="5.401" tests="17">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" time="0.012">
     </testcase>
-    <testcase classname="Login UI Component initialLoginState should have no errors" name="Login UI Component initialLoginState should have no errors" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 403 if manager is not the employee&apos;s manager" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 403 if manager is not the employee&apos;s manager" time="0.005">
     </testcase>
-    <testcase classname="Login UI Component initialLoginState should not be loading" name="Login UI Component initialLoginState should not be loading" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" time="0.003">
     </testcase>
-    <testcase classname="Login UI Component initialLoginState should not be authenticated" name="Login UI Component initialLoginState should not be authenticated" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" time="0.004">
     </testcase>
-    <testcase classname="Login UI Component initialLoginState should have no token" name="Login UI Component initialLoginState should have no token" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" time="0.007">
     </testcase>
-    <testcase classname="Login UI Component initialLoginState should have no user" name="Login UI Component initialLoginState should have no user" time="0">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should reject a PENDING leave request with a comment" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should reject a PENDING leave request with a comment" time="0.007">
     </testcase>
-    <testcase classname="Login UI Component validateLoginForm should return no errors for valid login form" name="Login UI Component validateLoginForm should return no errors for valid login form" time="0">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" time="0.004">
     </testcase>
-    <testcase classname="Login UI Component validateLoginForm should return error for missing email" name="Login UI Component validateLoginForm should return error for missing email" time="0">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" time="0.003">
     </testcase>
-    <testcase classname="Login UI Component validateLoginForm should return error for missing password" name="Login UI Component validateLoginForm should return error for missing password" time="0">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 404 if leave request not found for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 404 if leave request not found for rejection" time="0.003">
     </testcase>
-    <testcase classname="Login UI Component validateLoginForm should return errors for both missing fields" name="Login UI Component validateLoginForm should return errors for both missing fields" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should not deduct balance on rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should not deduct balance on rejection" time="0.003">
     </testcase>
-    <testcase classname="Login UI Component updateLoginField should update email field" name="Login UI Component updateLoginField should update email field" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" time="0.003">
     </testcase>
-    <testcase classname="Login UI Component updateLoginField should update password field" name="Login UI Component updateLoginField should update password field" time="0">
+    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" time="0.003">
     </testcase>
-    <testcase classname="Login UI Component updateLoginField should clear errors for the updated field" name="Login UI Component updateLoginField should clear errors for the updated field" time="0">
-    </testcase>
-    <testcase classname="Login UI Component setLoginLoading should set loading state" name="Login UI Component setLoginLoading should set loading state" time="0.001">
-    </testcase>
-    <testcase classname="Login UI Component setLoginLoading should unset loading state" name="Login UI Component setLoginLoading should unset loading state" time="0">
-    </testcase>
-    <testcase classname="Login UI Component setLoginError should set errors and stop loading" name="Login UI Component setLoginError should set errors and stop loading" time="0.001">
-    </testcase>
-    <testcase classname="Login UI Component setLoginSuccess should set authentication success state" name="Login UI Component setLoginSuccess should set authentication success state" time="0.001">
-    </testcase>
-    <testcase classname="Login UI Component logout should reset to initial state" name="Login UI Component logout should reset to initial state" time="0.002">
-    </testcase>
-    <testcase classname="Login UI Component loginFields should define email and password fields" name="Login UI Component loginFields should define email and password fields" time="0.001">
-    </testcase>
-    <testcase classname="Login UI Component loginFields should mark both fields as required" name="Login UI Component loginFields should mark both fields as required" time="0.001">
-    </testcase>
-    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty employees list" name="Employee Management UI Component initialEmployeeListState should have empty employees list" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty filtered employees" name="Employee Management UI Component initialEmployeeListState should have empty filtered employees" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty search term" name="Employee Management UI Component initialEmployeeListState should have empty search term" time="0.002">
-    </testcase>
-    <testcase classname="Employee Management UI Component initialEmployeeListState should have empty department filter" name="Employee Management UI Component initialEmployeeListState should have empty department filter" time="0.004">
-    </testcase>
-    <testcase classname="Employee Management UI Component initialEmployeeListState should not show add or edit forms" name="Employee Management UI Component initialEmployeeListState should not show add or edit forms" time="0.001">
-    </testcase>
-    <testcase classname="Employee Management UI Component validateEmployeeForm should return no errors for valid employee form" name="Employee Management UI Component validateEmployeeForm should return no errors for valid employee form" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component validateEmployeeForm should return error for missing full name" name="Employee Management UI Component validateEmployeeForm should return error for missing full name" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component validateEmployeeForm should return error for invalid date format" name="Employee Management UI Component validateEmployeeForm should return error for invalid date format" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component validateEmployeeForm should return errors for all missing fields" name="Employee Management UI Component validateEmployeeForm should return errors for all missing fields" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component filterEmployees should return all employees when no filters applied" name="Employee Management UI Component filterEmployees should return all employees when no filters applied" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component filterEmployees should filter by search term" name="Employee Management UI Component filterEmployees should filter by search term" time="0.003">
-      <failure>Error: expect(received).toHaveLength(expected)
-
-Expected length: 1
-Received length: 3
-Received array:  [{&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;John Doe&quot;, &quot;id&quot;: 1, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}, {&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Sales&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;Jane Smith&quot;, &quot;id&quot;: 2, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}, {&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;Bob Wilson&quot;, &quot;id&quot;: 3, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}]
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/src/test/ui.test.tsx:310:22)
-    at Promise.then.completed (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:298:28)
-    at new Promise (&lt;anonymous&gt;)
-    at callAsyncCircusFn (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:231:10)
-    at _callCircusTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:316:40)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at _runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:252:3)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:126:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at run (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:71:3)
-    at runAndTransformResultsToJestFormat (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
-    at jestAdapter (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
-    at runTestInternal (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:367:16)
-    at runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:444:34)
-    at Object.worker (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/testWorker.js:106:12)</failure>
-    </testcase>
-    <testcase classname="Employee Management UI Component filterEmployees should filter by department" name="Employee Management UI Component filterEmployees should filter by department" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component filterEmployees should filter by both search and department" name="Employee Management UI Component filterEmployees should filter by both search and department" time="0.001">
-      <failure>Error: expect(received).toHaveLength(expected)
-
-Expected length: 1
-Received length: 2
-Received array:  [{&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;John Doe&quot;, &quot;id&quot;: 1, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}, {&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;Bob Wilson&quot;, &quot;id&quot;: 3, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}]
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/src/test/ui.test.tsx:321:22)
-    at Promise.then.completed (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:298:28)
-    at new Promise (&lt;anonymous&gt;)
-    at callAsyncCircusFn (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:231:10)
-    at _callCircusTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:316:40)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at _runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:252:3)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:126:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at run (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:71:3)
-    at runAndTransformResultsToJestFormat (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
-    at jestAdapter (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
-    at runTestInternal (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:367:16)
-    at runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:444:34)
-    at Object.worker (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/testWorker.js:106:12)</failure>
-    </testcase>
-    <testcase classname="Employee Management UI Component filterEmployees should be case-insensitive for search" name="Employee Management UI Component filterEmployees should be case-insensitive for search" time="0.001">
-      <failure>Error: expect(received).toHaveLength(expected)
-
-Expected length: 1
-Received length: 3
-Received array:  [{&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;John Doe&quot;, &quot;id&quot;: 1, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}, {&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Sales&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;Jane Smith&quot;, &quot;id&quot;: 2, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}, {&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;Bob Wilson&quot;, &quot;id&quot;: 3, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}]
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/src/test/ui.test.tsx:327:22)
-    at Promise.then.completed (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:298:28)
-    at new Promise (&lt;anonymous&gt;)
-    at callAsyncCircusFn (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:231:10)
-    at _callCircusTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:316:40)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at _runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:252:3)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:126:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at run (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:71:3)
-    at runAndTransformResultsToJestFormat (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
-    at jestAdapter (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
-    at runTestInternal (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:367:16)
-    at runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:444:34)
-    at Object.worker (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/testWorker.js:106:12)</failure>
-    </testcase>
-    <testcase classname="Employee Management UI Component setSearchTerm should update search term and filter employees" name="Employee Management UI Component setSearchTerm should update search term and filter employees" time="0.001">
-      <failure>Error: expect(received).toHaveLength(expected)
-
-Expected length: 1
-Received length: 2
-Received array:  [{&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;John Doe&quot;, &quot;id&quot;: 1, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}, {&quot;createdAt&quot;: &quot;2022-01-01T00:00:00Z&quot;, &quot;dateOfJoining&quot;: &quot;2022-01-01&quot;, &quot;department&quot;: &quot;Sales&quot;, &quot;designation&quot;: &quot;Software Engineer&quot;, &quot;email&quot;: &quot;john@company.com&quot;, &quot;fullName&quot;: &quot;Jane Smith&quot;, &quot;id&quot;: 2, &quot;managerId&quot;: null, &quot;phone&quot;: &quot;+1-555-0100&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;updatedAt&quot;: &quot;2022-01-01T00:00:00Z&quot;}]
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/src/test/ui.test.tsx:342:40)
-    at Promise.then.completed (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:298:28)
-    at new Promise (&lt;anonymous&gt;)
-    at callAsyncCircusFn (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:231:10)
-    at _callCircusTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:316:40)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at _runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:252:3)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:126:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at run (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:71:3)
-    at runAndTransformResultsToJestFormat (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
-    at jestAdapter (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
-    at runTestInternal (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:367:16)
-    at runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:444:34)
-    at Object.worker (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/testWorker.js:106:12)</failure>
-    </testcase>
-    <testcase classname="Employee Management UI Component setDepartmentFilter should update department filter and filter employees" name="Employee Management UI Component setDepartmentFilter should update department filter and filter employees" time="0.001">
-    </testcase>
-    <testcase classname="Employee Management UI Component updateEmployeeField should update a form field" name="Employee Management UI Component updateEmployeeField should update a form field" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component updateEmployeeField should clear errors for the updated field" name="Employee Management UI Component updateEmployeeField should clear errors for the updated field" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component setEmployees should set employees and pagination" name="Employee Management UI Component setEmployees should set employees and pagination" time="0.001">
-    </testcase>
-    <testcase classname="Employee Management UI Component selectEmployee should select an employee" name="Employee Management UI Component selectEmployee should select an employee" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component selectEmployee should clear selected employee when null" name="Employee Management UI Component selectEmployee should clear selected employee when null" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component openAddForm should open add form with empty data" name="Employee Management UI Component openAddForm should open add form with empty data" time="0.001">
-    </testcase>
-    <testcase classname="Employee Management UI Component openEditForm should open edit form with employee data" name="Employee Management UI Component openEditForm should open edit form with employee data" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component closeForms should close add and edit forms" name="Employee Management UI Component closeForms should close add and edit forms" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component toCreateEmployeeRequest should convert form data to create request" name="Employee Management UI Component toCreateEmployeeRequest should convert form data to create request" time="0.001">
-    </testcase>
-    <testcase classname="Employee Management UI Component toUpdateEmployeeRequest should convert form data to update request with only non-empty fields" name="Employee Management UI Component toUpdateEmployeeRequest should convert form data to update request with only non-empty fields" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component employeeFields should define all required fields" name="Employee Management UI Component employeeFields should define all required fields" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component employeeFields should include fullName, email, and department fields" name="Employee Management UI Component employeeFields should include fullName, email, and department fields" time="0.001">
-    </testcase>
-    <testcase classname="Employee Management UI Component employeeColumns should define table columns" name="Employee Management UI Component employeeColumns should define table columns" time="0">
-    </testcase>
-    <testcase classname="Employee Management UI Component DEPARTMENTS should include common departments" name="Employee Management UI Component DEPARTMENTS should include common departments" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component initialLeaveState should have empty application form" name="Leave Management UI Component initialLeaveState should have empty application form" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component initialLeaveState should have no application errors" name="Leave Management UI Component initialLeaveState should have no application errors" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component initialLeaveState should have empty balances" name="Leave Management UI Component initialLeaveState should have empty balances" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component initialLeaveState should have no selected request" name="Leave Management UI Component initialLeaveState should have no selected request" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component initialLeaveState should not show action modal" name="Leave Management UI Component initialLeaveState should not show action modal" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return no errors for valid leave application" name="Leave Management UI Component validateLeaveApplicationForm should return no errors for valid leave application" time="0.001">
-      <failure>Error: expect(received).toHaveLength(expected)
-
-Expected length: 0
-Received length: 1
-Received array:  [{&quot;field&quot;: &quot;startDate&quot;, &quot;message&quot;: &quot;Start date must be today or a future date&quot;}]
-    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/src/test/ui.test.tsx:566:22)
-    at Promise.then.completed (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:298:28)
-    at new Promise (&lt;anonymous&gt;)
-    at callAsyncCircusFn (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/utils.js:231:10)
-    at _callCircusTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:316:40)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at _runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:252:3)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:126:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:121:9)
-    at run (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/run.js:71:3)
-    at runAndTransformResultsToJestFormat (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
-    at jestAdapter (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
-    at runTestInternal (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:367:16)
-    at runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/runTest.js:444:34)
-    at Object.worker (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T10/node_modules/jest-runner/build/testWorker.js:106:12)</failure>
-    </testcase>
-    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for missing type" name="Leave Management UI Component validateLeaveApplicationForm should return error for missing type" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for missing start date" name="Leave Management UI Component validateLeaveApplicationForm should return error for missing start date" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for end date before start date" name="Leave Management UI Component validateLeaveApplicationForm should return error for end date before start date" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component validateLeaveApplicationForm should return error for missing reason" name="Leave Management UI Component validateLeaveApplicationForm should return error for missing reason" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component validateLeaveActionForm should return no errors for approve action without comment" name="Leave Management UI Component validateLeaveActionForm should return no errors for approve action without comment" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component validateLeaveActionForm should return error for reject action without comment" name="Leave Management UI Component validateLeaveActionForm should return error for reject action without comment" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component calculateLeaveDays should return 1 for same-day leave" name="Leave Management UI Component calculateLeaveDays should return 1 for same-day leave" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component calculateLeaveDays should return 2 for two consecutive days" name="Leave Management UI Component calculateLeaveDays should return 2 for two consecutive days" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component calculateLeaveDays should return 5 for Monday to Friday" name="Leave Management UI Component calculateLeaveDays should return 5 for Monday to Friday" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component hasOverlap should detect overlap with existing request" name="Leave Management UI Component hasOverlap should detect overlap with existing request" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component hasOverlap should not detect overlap for non-overlapping dates" name="Leave Management UI Component hasOverlap should not detect overlap for non-overlapping dates" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component hasOverlap should detect overlap at boundary (start date equals existing end)" name="Leave Management UI Component hasOverlap should detect overlap at boundary (start date equals existing end)" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component hasOverlap should detect overlap at boundary (end date equals existing start)" name="Leave Management UI Component hasOverlap should detect overlap at boundary (end date equals existing start)" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component getBalanceError should return null when balance is sufficient" name="Leave Management UI Component getBalanceError should return null when balance is sufficient" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component getBalanceError should return error when balance is insufficient" name="Leave Management UI Component getBalanceError should return error when balance is insufficient" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component getBalanceError should return error when no balance found for type" name="Leave Management UI Component getBalanceError should return error when no balance found for type" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component updateLeaveApplicationField should update a form field" name="Leave Management UI Component updateLeaveApplicationField should update a form field" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component updateLeaveApplicationField should clear errors for the updated field" name="Leave Management UI Component updateLeaveApplicationField should clear errors for the updated field" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component updateLeaveActionField should update action form field" name="Leave Management UI Component updateLeaveActionField should update action form field" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component setLeaveBalances should set balances and stop loading" name="Leave Management UI Component setLeaveBalances should set balances and stop loading" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component setLeaveRequests should set requests and filter pending" name="Leave Management UI Component setLeaveRequests should set requests and filter pending" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component selectLeaveRequest should select a request and show action modal" name="Leave Management UI Component selectLeaveRequest should select a request and show action modal" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component selectLeaveRequest should close modal when null is passed" name="Leave Management UI Component selectLeaveRequest should close modal when null is passed" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component closeActionModal should close action modal and reset state" name="Leave Management UI Component closeActionModal should close action modal and reset state" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component LEAVE_TYPES should define all three leave types" name="Leave Management UI Component LEAVE_TYPES should define all three leave types" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component LEAVE_TYPES should have correct annual totals" name="Leave Management UI Component LEAVE_TYPES should have correct annual totals" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component LEAVE_STATUS_CONFIG should define config for all leave statuses" name="Leave Management UI Component LEAVE_STATUS_CONFIG should define config for all leave statuses" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component LEAVE_STATUS_CONFIG should have label and color for each status" name="Leave Management UI Component LEAVE_STATUS_CONFIG should have label and color for each status" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component leaveApplicationFields should define all application fields" name="Leave Management UI Component leaveApplicationFields should define all application fields" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component leaveActionFields should define comment field" name="Leave Management UI Component leaveActionFields should define comment field" time="0.001">
-    </testcase>
-    <testcase classname="Leave Management UI Component leaveRequestColumns should define table columns" name="Leave Management UI Component leaveRequestColumns should define table columns" time="0">
-    </testcase>
-    <testcase classname="Leave Management UI Component leaveBalanceColumns should define balance table columns" name="Leave Management UI Component leaveBalanceColumns should define balance table columns" time="0">
-    </testcase>
-  </testsuite>
-  <testsuite name="Leave Approval/Rejection Workflow" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:18" time="4.939" tests="17">
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should approve a PENDING leave request and deduct balance" time="0.009">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 403 if manager is not the employee&apos;s manager" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 403 if manager is not the employee&apos;s manager" time="0.003">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 404 if leave request not found" time="0.002">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should return 400 if leave request is not PENDING" time="0.002">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" name="Leave Approval/Rejection Workflow POST /api/leave/:id/approve - Approve leave request should allow ADMIN to approve any leave request" time="0.003">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should reject a PENDING leave request with a comment" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should reject a PENDING leave request with a comment" time="0.004">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is missing for rejection" time="0.003">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 400 if comment is empty string for rejection" time="0.002">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 404 if leave request not found for rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should return 404 if leave request not found for rejection" time="0.002">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should not deduct balance on rejection" name="Leave Approval/Rejection Workflow POST /api/leave/:id/reject - Reject leave request should not deduct balance on rejection" time="0.002">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in approved leave request response" time="0.001">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" name="Leave Approval/Rejection Workflow Comment visibility should include comment in rejected leave request response" time="0.001">
-    </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" name="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" time="0.002">
+    <testcase classname="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" name="Leave Approval/Rejection Workflow Comment visibility should return comment when fetching leave requests" time="0.003">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated approval request" name="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated approval request" time="0.002">
     </testcase>
-    <testcase classname="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" name="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" time="0.001">
+    <testcase classname="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" name="Leave Approval/Rejection Workflow Access control should return 401 for unauthenticated rejection request" time="0.003">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to approve leave" name="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to approve leave" time="0.002">
     </testcase>
     <testcase classname="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to reject leave" name="Leave Approval/Rejection Workflow Access control should return 403 for EMPLOYEE trying to reject leave" time="0.003">
     </testcase>
   </testsuite>
-  <testsuite name="Employee Management API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:18" time="5.04" tests="23">
+  <testsuite name="Employee Management API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:57" time="5.447" tests="23">
     <testcase classname="Employee Management API GET /api/employees - List employees should return paginated employee list for ADMIN" name="Employee Management API GET /api/employees - List employees should return paginated employee list for ADMIN" time="0.008">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees - List employees should allow MANAGER to list employees" name="Employee Management API GET /api/employees - List employees should allow MANAGER to list employees" time="0.003">
+    <testcase classname="Employee Management API GET /api/employees - List employees should allow MANAGER to list employees" name="Employee Management API GET /api/employees - List employees should allow MANAGER to list employees" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees - List employees should allow EMPLOYEE to list only their own data" name="Employee Management API GET /api/employees - List employees should allow EMPLOYEE to list only their own data" time="0.002">
+    <testcase classname="Employee Management API GET /api/employees - List employees should allow EMPLOYEE to list only their own data" name="Employee Management API GET /api/employees - List employees should allow EMPLOYEE to list only their own data" time="0.003">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees - List employees should filter by search term" name="Employee Management API GET /api/employees - List employees should filter by search term" time="0.005">
+    <testcase classname="Employee Management API GET /api/employees - List employees should filter by search term" name="Employee Management API GET /api/employees - List employees should filter by search term" time="0.003">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees - List employees should filter by department" name="Employee Management API GET /api/employees - List employees should filter by department" time="0.002">
+    <testcase classname="Employee Management API GET /api/employees - List employees should filter by department" name="Employee Management API GET /api/employees - List employees should filter by department" time="0.003">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees - List employees should return 401 for missing token" name="Employee Management API GET /api/employees - List employees should return 401 for missing token" time="0.003">
+    <testcase classname="Employee Management API GET /api/employees - List employees should return 401 for missing token" name="Employee Management API GET /api/employees - List employees should return 401 for missing token" time="0.004">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees/:id - View employee should return employee details for ADMIN" name="Employee Management API GET /api/employees/:id - View employee should return employee details for ADMIN" time="0.002">
+    <testcase classname="Employee Management API GET /api/employees/:id - View employee should return employee details for ADMIN" name="Employee Management API GET /api/employees/:id - View employee should return employee details for ADMIN" time="0.003">
     </testcase>
     <testcase classname="Employee Management API GET /api/employees/:id - View employee should return 404 for non-existent employee" name="Employee Management API GET /api/employees/:id - View employee should return 404 for non-existent employee" time="0.002">
     </testcase>
     <testcase classname="Employee Management API GET /api/employees/:id - View employee should allow EMPLOYEE to view their own profile" name="Employee Management API GET /api/employees/:id - View employee should allow EMPLOYEE to view their own profile" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API GET /api/employees/:id - View employee should deny EMPLOYEE access to another employee profile (404)" name="Employee Management API GET /api/employees/:id - View employee should deny EMPLOYEE access to another employee profile (404)" time="0.001">
+    <testcase classname="Employee Management API GET /api/employees/:id - View employee should deny EMPLOYEE access to another employee profile (404)" name="Employee Management API GET /api/employees/:id - View employee should deny EMPLOYEE access to another employee profile (404)" time="0.003">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" name="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" time="0.003">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" name="Employee Management API POST /api/employees - Create employee should create a new employee as ADMIN" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" name="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" time="0.001">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" name="Employee Management API POST /api/employees - Create employee should return 400 for missing required fields" time="0.002">
     </testcase>
     <testcase classname="Employee Management API POST /api/employees - Create employee should return 400 for duplicate email" name="Employee Management API POST /api/employees - Create employee should return 400 for duplicate email" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" time="0.001">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny EMPLOYEE access to create employee (403)" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" time="0.001">
+    <testcase classname="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" name="Employee Management API POST /api/employees - Create employee should deny MANAGER access to create employee (403)" time="0.003">
     </testcase>
-    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" name="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" time="0.002">
+    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" name="Employee Management API PUT /api/employees/:id - Update employee should update an employee as ADMIN" time="0.003">
     </testcase>
     <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should return 404 for non-existent employee" name="Employee Management API PUT /api/employees/:id - Update employee should return 404 for non-existent employee" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" name="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" time="0.001">
+    <testcase classname="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" name="Employee Management API PUT /api/employees/:id - Update employee should deny EMPLOYEE access to update employee (403)" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deactivate an employee as ADMIN" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deactivate an employee as ADMIN" time="0.001">
+    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deactivate an employee as ADMIN" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deactivate an employee as ADMIN" time="0.002">
     </testcase>
-    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" time="0.002">
+    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 404 for non-existent employee" time="0.005">
     </testcase>
     <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 400 for already inactive employee" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should return 400 for already inactive employee" time="0.001">
     </testcase>
-    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" time="0.001">
+    <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny EMPLOYEE access to deactivate employee (403)" time="0.002">
     </testcase>
     <testcase classname="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny MANAGER access to deactivate employee (403)" name="Employee Management API DELETE /api/employees/:id - Deactivate employee should deny MANAGER access to deactivate employee (403)" time="0.002">
     </testcase>
   </testsuite>
-  <testsuite name="Authentication API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:18" time="5.083" tests="11">
-    <testcase classname="Authentication API POST /api/login should login successfully with valid credentials" name="Authentication API POST /api/login should login successfully with valid credentials" time="0.301">
+  <testsuite name="Authentication API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:57" time="5.531" tests="11">
+    <testcase classname="Authentication API POST /api/login should login successfully with valid credentials" name="Authentication API POST /api/login should login successfully with valid credentials" time="0.258">
     </testcase>
-    <testcase classname="Authentication API POST /api/login should return 401 for invalid password" name="Authentication API POST /api/login should return 401 for invalid password" time="0.176">
+    <testcase classname="Authentication API POST /api/login should return 401 for invalid password" name="Authentication API POST /api/login should return 401 for invalid password" time="0.195">
     </testcase>
-    <testcase classname="Authentication API POST /api/login should return 401 for non-existent user" name="Authentication API POST /api/login should return 401 for non-existent user" time="0.006">
+    <testcase classname="Authentication API POST /api/login should return 401 for non-existent user" name="Authentication API POST /api/login should return 401 for non-existent user" time="0.004">
     </testcase>
     <testcase classname="Authentication API POST /api/login should return 400 for missing email or password" name="Authentication API POST /api/login should return 400 for missing email or password" time="0.003">
     </testcase>
@@ -474,25 +369,25 @@ Received array:  [{&quot;field&quot;: &quot;startDate&quot;, &quot;message&quot;
     </testcase>
     <testcase classname="Authentication API Role-based access control should deny EMPLOYEE access to manager dashboard (403)" name="Authentication API Role-based access control should deny EMPLOYEE access to manager dashboard (403)" time="0.002">
     </testcase>
-    <testcase classname="Authentication API Role-based access control should allow all authenticated roles to access employee profile" name="Authentication API Role-based access control should allow all authenticated roles to access employee profile" time="0.001">
+    <testcase classname="Authentication API Role-based access control should allow all authenticated roles to access employee profile" name="Authentication API Role-based access control should allow all authenticated roles to access employee profile" time="0.002">
     </testcase>
-    <testcase classname="Authentication API Role-based access control should return 401 for missing token" name="Authentication API Role-based access control should return 401 for missing token" time="0.002">
+    <testcase classname="Authentication API Role-based access control should return 401 for missing token" name="Authentication API Role-based access control should return 401 for missing token" time="0.001">
     </testcase>
     <testcase classname="Authentication API Role-based access control should return 401 for invalid token" name="Authentication API Role-based access control should return 401 for invalid token" time="0.001">
     </testcase>
   </testsuite>
-  <testsuite name="Database Seeder" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:18" time="7.654" tests="6">
-    <testcase classname="Database Seeder should seed users for 1 admin, 2 managers, and 5 employees" name="Database Seeder should seed users for 1 admin, 2 managers, and 5 employees" time="0.849">
+  <testsuite name="Database Seeder" errors="0" failures="0" skipped="0" timestamp="2026-12-12T10:28:57" time="8.266" tests="6">
+    <testcase classname="Database Seeder should seed users for 1 admin, 2 managers, and 5 employees" name="Database Seeder should seed users for 1 admin, 2 managers, and 5 employees" time="0.832">
     </testcase>
-    <testcase classname="Database Seeder should seed employees with correct relationships" name="Database Seeder should seed employees with correct relationships" time="0.586">
+    <testcase classname="Database Seeder should seed employees with correct relationships" name="Database Seeder should seed employees with correct relationships" time="0.618">
     </testcase>
-    <testcase classname="Database Seeder should seed leave balances for all employees except admin" name="Database Seeder should seed leave balances for all employees except admin" time="0.554">
+    <testcase classname="Database Seeder should seed leave balances for all employees except admin" name="Database Seeder should seed leave balances for all employees except admin" time="0.576">
     </testcase>
-    <testcase classname="Database Seeder should use correct leave balance totals" name="Database Seeder should use correct leave balance totals" time="0.612">
+    <testcase classname="Database Seeder should use correct leave balance totals" name="Database Seeder should use correct leave balance totals" time="0.577">
     </testcase>
-    <testcase classname="Database Seeder should wrap all inserts in a transaction" name="Database Seeder should wrap all inserts in a transaction" time="0.527">
+    <testcase classname="Database Seeder should wrap all inserts in a transaction" name="Database Seeder should wrap all inserts in a transaction" time="0.577">
     </testcase>
-    <testcase classname="Database Seeder should hash passwords for all users" name="Database Seeder should hash passwords for all users" time="0.528">
+    <testcase classname="Database Seeder should hash passwords for all users" name="Database Seeder should hash passwords for all users" time="0.616">
     </testcase>
   </testsuite>
 </testsuites>
