@@ -1,30 +1,29 @@
 import request from 'supertest';
 import { app } from '../server';
+import { hashPassword, setPool, AuthRequest } from '../auth';
 import { Pool } from 'pg';
-import { hashPassword } from '../auth';
-import { TABLES } from '../schema';
 
-// Use a test database URL or the same DATABASE_URL
-const testPool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+// Mock database pool for testing without a real PostgreSQL instance
+const mockUsers: Map<string, { id: number; email: string; password_hash: string; role: string; created_at: string }> = new Map();
+
+const mockPool = {
+  query: jest.fn(),
+};
+
+beforeAll(async () => {
+  // Replace the real pool with the mock
+  setPool(mockPool as unknown as Pool);
+});
+
+afterAll(async () => {
+  // Restore the real pool
+  setPool(new Pool({ connectionString: process.env.DATABASE_URL }));
 });
 
 describe('Authentication API', () => {
-  beforeAll(async () => {
-    // Ensure tables exist
-    await testPool.query(`
-      CREATE TABLE IF NOT EXISTS ${TABLES.USERS} (
-        id SERIAL PRIMARY KEY,
-        email VARCHAR(255) NOT NULL UNIQUE,
-        password_hash VARCHAR(255) NOT NULL,
-        role VARCHAR(50) NOT NULL DEFAULT 'EMPLOYEE',
-        created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-  });
-
-  afterAll(async () => {
-    await testPool.end();
+  beforeEach(() => {
+    mockUsers.clear();
+    jest.clearAllMocks();
   });
 
   describe('POST /api/login', () => {
@@ -32,11 +31,20 @@ describe('Authentication API', () => {
       // Seed a test user with a known password
       const password = 'testpassword123';
       const passwordHash = await hashPassword(password);
+      const userId = 1;
 
-      await testPool.query(
-        `INSERT INTO ${TABLES.USERS} (email, password_hash, role) VALUES ($1, $2, $3) ON CONFLICT (email) DO UPDATE SET password_hash = $2`,
-        ['testlogin@company.com', passwordHash, 'EMPLOYEE']
-      );
+      mockUsers.set('testlogin@company.com', {
+        id: userId,
+        email: 'testlogin@company.com',
+        password_hash: passwordHash,
+        role: 'EMPLOYEE',
+        created_at: new Date().toISOString(),
+      });
+
+      // Mock the database query to return the user
+      (mockPool.query as jest.Mock).mockResolvedValueOnce({
+        rows: [mockUsers.get('testlogin@company.com')],
+      });
 
       const response = await request(app)
         .post('/api/login')
@@ -50,9 +58,25 @@ describe('Authentication API', () => {
     });
 
     it('should return 401 for invalid password', async () => {
+      const password = 'testpassword123';
+      const wrongPassword = 'wrongpassword';
+      const passwordHash = await hashPassword(password);
+
+      mockUsers.set('testlogin@company.com', {
+        id: 1,
+        email: 'testlogin@company.com',
+        password_hash: passwordHash,
+        role: 'EMPLOYEE',
+        created_at: new Date().toISOString(),
+      });
+
+      (mockPool.query as jest.Mock).mockResolvedValueOnce({
+        rows: [mockUsers.get('testlogin@company.com')],
+      });
+
       const response = await request(app)
         .post('/api/login')
-        .send({ email: 'testlogin@company.com', password: 'wrongpassword' });
+        .send({ email: 'testlogin@company.com', password: wrongPassword });
 
       expect(response.status).toBe(401);
       expect(response.body.errors).toBeDefined();
@@ -60,6 +84,10 @@ describe('Authentication API', () => {
     });
 
     it('should return 401 for non-existent user', async () => {
+      (mockPool.query as jest.Mock).mockResolvedValueOnce({
+        rows: [],
+      });
+
       const response = await request(app)
         .post('/api/login')
         .send({ email: 'nonexistent@company.com', password: 'anypassword' });
@@ -84,14 +112,21 @@ describe('Authentication API', () => {
 
     beforeAll(async () => {
       // Get admin token
-      // Admin seed data has a placeholder hash, so login will fail.
-      // Instead, create a dedicated admin user for testing.
       const adminPassword = 'adminpassword123';
       const adminHash = await hashPassword(adminPassword);
-      await testPool.query(
-        `INSERT INTO ${TABLES.USERS} (email, password_hash, role) VALUES ($1, $2, $3) ON CONFLICT (email) DO UPDATE SET password_hash = $2`,
-        ['testadmin@company.com', adminHash, 'ADMIN']
-      );
+
+      mockUsers.set('testadmin@company.com', {
+        id: 10,
+        email: 'testadmin@company.com',
+        password_hash: adminHash,
+        role: 'ADMIN',
+        created_at: new Date().toISOString(),
+      });
+
+      (mockPool.query as jest.Mock).mockResolvedValueOnce({
+        rows: [mockUsers.get('testadmin@company.com')],
+      });
+
       const adminLoginRes = await request(app)
         .post('/api/login')
         .send({ email: 'testadmin@company.com', password: adminPassword });
@@ -100,10 +135,19 @@ describe('Authentication API', () => {
       // Get employee token
       const empPassword = 'emppassword123';
       const empHash = await hashPassword(empPassword);
-      await testPool.query(
-        `INSERT INTO ${TABLES.USERS} (email, password_hash, role) VALUES ($1, $2, $3) ON CONFLICT (email) DO UPDATE SET password_hash = $2`,
-        ['testemployee@company.com', empHash, 'EMPLOYEE']
-      );
+
+      mockUsers.set('testemployee@company.com', {
+        id: 20,
+        email: 'testemployee@company.com',
+        password_hash: empHash,
+        role: 'EMPLOYEE',
+        created_at: new Date().toISOString(),
+      });
+
+      (mockPool.query as jest.Mock).mockResolvedValueOnce({
+        rows: [mockUsers.get('testemployee@company.com')],
+      });
+
       const empLoginRes = await request(app)
         .post('/api/login')
         .send({ email: 'testemployee@company.com', password: empPassword });
