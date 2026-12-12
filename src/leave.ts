@@ -347,7 +347,7 @@ export async function approveLeave(req: AuthRequest, res: Response): Promise<voi
     // Role-based access: manager must be the employee's manager, or ADMIN
     if (req.user?.role !== 'ADMIN' && leave.manager_id !== managerId) {
       res.status(403).json({
-        errors: [{ field: 'role', message': 'Insufficient permissions to approve this leave request' }],
+        errors: [{ field: 'role', message: 'Insufficient permissions to approve this leave request' }],
       });
       return;
     }
