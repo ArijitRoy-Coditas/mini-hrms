@@ -44,7 +44,7 @@ function mapRowToLeaveBalance(row: any): LeaveBalance {
 }
 
 // Calculate calendar days inclusive between two dates (YYYY-MM-DD)
-function calculateLeaveDays(startDate: string, endDate: string): number {
+export function calculateLeaveDays(startDate: string, endDate: string): number {
   const start = new Date(startDate + 'T00:00:00');
   const end = new Date(endDate + 'T00:00:00');
   const diffTime = end.getTime() - start.getTime();
