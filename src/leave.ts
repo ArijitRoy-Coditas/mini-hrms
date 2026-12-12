@@ -1,4 +1,4 @@
-import { Response, NextFunction } from 'express';
+import { Response } from 'express';
 import { AuthRequest, getPool } from './auth';
 import { TABLES } from './schema';
 import {
