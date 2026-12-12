@@ -1,0 +1,122 @@
+{
+  "verdict": "changes",
+  "issues": [
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 240,
+      "rule": null,
+      "message": "Password generation uses Math.random() which is not cryptographically secure; should use crypto.randomBytes() instead"
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 249,
+      "rule": null,
+      "message": "Seed password generation uses Math.random() which is not cryptographically secure"
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 34,
+      "rule": null,
+      "message": "Test uses hardcoded password 'admin123' but seed data uses randomly generated passwords, so test will fail"
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 87,
+      "rule": null,
+      "message": "Test uses hardcoded password 'manager123' but seed data uses randomly generated passwords, so test will fail"
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 92,
+      "rule": null,
+      "message": "Test uses hardcoded password 'employee123' but seed data uses randomly generated passwords, so test will fail"
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "bcryptjs",
+      "approved": true,
+      "reason": "Required for password hashing"
+    },
+    {
+      "name": "express",
+      "approved": true,
+      "reason": "Required for web server"
+    },
+    {
+      "name": "jsonwebtoken",
+      "approved": true,
+      "reason": "Required for JWT token generation"
+    },
+    {
+      "name": "pg",
+      "approved": true,
+      "reason": "Required for PostgreSQL database access"
+    },
+    {
+      "name": "@types/bcryptjs",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/express",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/jest",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/jsonwebtoken",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/node",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/pg",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/supertest",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "jest",
+      "approved": true,
+      "reason": "Required for testing"
+    },
+    {
+      "name": "jest-junit",
+      "approved": true,
+      "reason": "Required for JUnit test reporting"
+    },
+    {
+      "name": "supertest",
+      "approved": true,
+      "reason": "Required for HTTP integration testing"
+    },
+    {
+      "name": "ts-jest",
+      "approved": true,
+      "reason": "Required for TypeScript support in Jest"
+    },
+    {
+      "name": "ts-node",
+      "approved": true,
+      "reason": "Required for running TypeScript files"
+    }
+  ]
+}
