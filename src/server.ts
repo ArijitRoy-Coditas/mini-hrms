@@ -19,6 +19,7 @@ import {
   cancelLeave,
   getPendingLeaveRequests,
 } from './leave';
+import { getEmployeeDashboard } from './dashboard';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
