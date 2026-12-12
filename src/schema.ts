@@ -354,6 +354,37 @@ export const SEED_DATA = {
       status: 'ACTIVE',
     },
   ],
+  leaveBalances: [
+    // Employee 1 (Admin) - no leave balances needed (manager)
+    // Employee 2 (Manager One) - leave balances
+    { employeeId: 2, type: 'CASUAL', total: 12, used: 0, remaining: 12 },
+    { employeeId: 2, type: 'SICK', total: 10, used: 0, remaining: 10 },
+    { employeeId: 2, type: 'EARNED', total: 15, used: 0, remaining: 15 },
+    // Employee 3 (Manager Two) - leave balances
+    { employeeId: 3, type: 'CASUAL', total: 12, used: 0, remaining: 12 },
+    { employeeId: 3, type: 'SICK', total: 10, used: 0, remaining: 10 },
+    { employeeId: 3, type: 'EARNED', total: 15, used: 0, remaining: 15 },
+    // Employee 4 (Employee One) - leave balances
+    { employeeId: 4, type: 'CASUAL', total: 12, used: 0, remaining: 12 },
+    { employeeId: 4, type: 'SICK', total: 10, used: 0, remaining: 10 },
+    { employeeId: 4, type: 'EARNED', total: 15, used: 0, remaining: 15 },
+    // Employee 5 (Employee Two) - leave balances
+    { employeeId: 5, type: 'CASUAL', total: 12, used: 0, remaining: 12 },
+    { employeeId: 5, type: 'SICK', total: 10, used: 0, remaining: 10 },
+    { employeeId: 5, type: 'EARNED', total: 15, used: 0, remaining: 15 },
+    // Employee 6 (Employee Three) - leave balances
+    { employeeId: 6, type: 'CASUAL', total: 12, used: 0, remaining: 12 },
+    { employeeId: 6, type: 'SICK', total: 10, used: 0, remaining: 10 },
+    { employeeId: 6, type: 'EARNED', total: 15, used: 0, remaining: 15 },
+    // Employee 7 (Employee Four) - leave balances
+    { employeeId: 7, type: 'CASUAL', total: 12, used: 0, remaining: 12 },
+    { employeeId: 7, type: 'SICK', total: 10, used: 0, remaining: 10 },
+    { employeeId: 7, type: 'EARNED', total: 15, used: 0, remaining: 15 },
+    // Employee 8 (Employee Five) - leave balances
+    { employeeId: 8, type: 'CASUAL', total: 12, used: 0, remaining: 12 },
+    { employeeId: 8, type: 'SICK', total: 10, used: 0, remaining: 10 },
+    { employeeId: 8, type: 'EARNED', total: 15, used: 0, remaining: 15 },
+  ],
 };
 
 // SQL migration statements
