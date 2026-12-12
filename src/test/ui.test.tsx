@@ -333,8 +333,8 @@ describe('Employee Management UI Component', () => {
       const state = {
         ...initialEmployeeListState,
         employees: [
-          { ...mockEmployee, id: 1, fullName: 'John Doe', department: 'Engineering' },
-          { ...mockEmployee, id: 2, fullName: 'Jane Smith', department: 'Sales' },
+          { ...mockEmployee, id: 1, fullName: 'John Doe', email: 'john.doe@company.com', department: 'Engineering' },
+          { ...mockEmployee, id: 2, fullName: 'Jane Smith', email: 'jane.smith@company.com', department: 'Sales' },
         ],
       };
       const result = setSearchTerm(state, 'John');
