@@ -52,7 +52,7 @@ import {
   LEAVE_TYPES,
 } from '../ui/leave';
 
-import { LeaveType, LeaveBalance, LeaveRequest } from '../types';
+import { LeaveType, LeaveStatus, LeaveBalance, LeaveRequest } from '../types';
 
 // ---------------------------------------------------------------------------
 // Login UI tests
