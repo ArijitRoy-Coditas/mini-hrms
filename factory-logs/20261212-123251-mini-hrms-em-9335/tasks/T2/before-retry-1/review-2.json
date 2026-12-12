@@ -1,0 +1,710 @@
+{
+  "verdict": "changes",
+  "issues": [
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 7,
+      "rule": "security",
+      "message": "Hardcoded JWT secret fallback ('your-secret-key-change-in-production') is a critical security vulnerability. JWT_SECRET must be required from environment with no default."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 8,
+      "rule": "security",
+      "message": "Hardcoded JWT expiry fallback ('24h') is insecure. JWT_EXPIRY should be required from environment with no default."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 11,
+      "rule": "security",
+      "message": "Database connection is created at module load time without error handling. Pool initialization should be deferred or wrapped in try/catch."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 210,
+      "rule": "security",
+      "message": "Hardcoded passwords in seed data ('admin123', 'manager123', 'employee123') are a critical security vulnerability. Passwords must be generated securely or prompted for."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 216,
+      "rule": "security",
+      "message": "Password hash is computed at module load time in seedDatabase, but the hash is never used to update the database. The seeded password hashes in schema.ts are placeholder strings."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 139,
+      "rule": "security",
+      "message": "Employee creation inserts empty string ('') as password_hash instead of a proper hash. This allows login without a password."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 64,
+      "rule": "security",
+      "message": "Manager authorization logic only checks if manager_id equals user.id, but does not verify the employee actually reports to that manager in the database."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 101,
+      "rule": "security",
+      "message": "Manager access check uses employee.manager_id !== req.user!.id, but manager_id could be null, causing incorrect access denial."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 13,
+      "rule": "security",
+      "message": "DATABASE_URL is used without validation. If undefined, the app will fail at runtime with a cryptic error."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 34,
+      "rule": "security",
+      "message": "verifyToken catches all errors but returns null, which could mask token verification failures. Specific error handling is needed."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 78,
+      "rule": "security",
+      "message": "Login function performs two separate queries for password hash instead of one. This is inefficient and could lead to race conditions."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 116,
+      "rule": "security",
+      "message": "initDatabase creates tables at module load time without checking if they already exist, causing errors on re-runs."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 194,
+      "rule": "security",
+      "message": "seedDatabase runs on every initDatabase call, potentially re-seeding data and causing conflicts."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 205,
+      "rule": "security",
+      "message": "Seed check only verifies admin existence, not whether all seed data is present, leading to incomplete seeding."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 226,
+      "rule": "security",
+      "message": "User insertion loop does not handle duplicate email errors, causing unhandled exceptions on re-runs."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 325,
+      "rule": "security",
+      "message": "Employee insertion loop does not handle duplicate ID errors, causing unhandled exceptions on re-runs."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 365,
+      "rule": "security",
+      "message": "Leave balance insertion loop does not handle duplicate key errors, causing unhandled exceptions on re-runs."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 114,
+      "rule": "security",
+      "message": "Create employee endpoint does not validate email format or uniqueness before insertion, causing generic database errors."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 131,
+      "rule": "security",
+      "message": "findUserByEmail is called with user input without sanitization, risking SQL injection."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 139,
+      "rule": "security",
+      "message": "Password hash is set to empty string (''), allowing login without a password for created employees."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 140,
+      "rule": "security",
+      "message": "Role is hardcoded to 'EMPLOYEE' without validation, allowing privilege escalation if role is passed in body."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 149,
+      "rule": "security",
+      "message": "managerId is passed directly from user input without validation, allowing invalid manager references."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 152,
+      "rule": "security",
+      "message": "Response includes only id and message, omitting the created employee's full details."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 154,
+      "rule": "security",
+      "message": "Error handling catches all errors but returns generic 'Internal server error', leaking no useful debugging info."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 161,
+      "rule": "security",
+      "message": "Server starts without checking if database initialization succeeded, causing runtime failures."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 164,
+      "rule": "security",
+      "message": "Port is logged to console without validation, risking information leakage."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 169,
+      "rule": "security",
+      "message": "process.exit(1) is called without cleanup, potentially leaving database connections open."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 11,
+      "rule": "security",
+      "message": "authenticate middleware does not validate token format before parsing, risking unhandled exceptions."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 14,
+      "rule": "security",
+      "message": "Authorization header validation is basic; it does not check for malformed tokens."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 24,
+      "rule": "security",
+      "message": "verifyToken returns null for all errors, masking specific failure reasons."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 36,
+      "rule": "security",
+      "message": "authorize middleware does not validate allowedRoles parameter, risking undefined behavior."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 57,
+      "rule": "security",
+      "message": "canAccessEmployee function is defined but never used in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 97,
+      "rule": "security",
+      "message": "authorizeEmployeeAccess middleware does not validate employeeId from request, risking undefined behavior."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 121,
+      "rule": "security",
+      "message": "Manager access check in authorizeEmployeeAccess does not verify manager_id from database, relying on route parameters only."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 128,
+      "rule": "security",
+      "message": "Employee access check does not verify the employee exists in the database before allowing access."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/middleware.ts",
+      "line": 133,
+      "rule": "security",
+      "message": "Error message 'Access denied' is generic and does not specify the reason for denial."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 52,
+      "rule": "security",
+      "message": "GET /api/employees endpoint does not filter results based on user role, returning all employees to managers."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 63,
+      "rule": "security",
+      "message": "GET /api/employees/me endpoint does not validate req.user!.id, risking undefined behavior if user is missing."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 79,
+      "rule": "security",
+      "message": "GET /api/employees/:employeeId endpoint does not validate employeeId parameter, risking NaN or invalid values."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 96,
+      "rule": "security",
+      "message": "Employee access check uses req.user!.role without validating req.user exists, risking undefined behavior."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 101,
+      "rule": "security",
+      "message": "Manager access check uses employee.manager_id without validating it is not null, risking incorrect access denial."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 112,
+      "rule": "security",
+      "message": "POST /api/employees endpoint does not validate required fields before processing, risking database errors."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 114,
+      "rule": "security",
+      "message": "Create employee endpoint destructures body without validating presence of required fields."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 125,
+      "rule": "security",
+      "message": "Validation errors are collected but do not include managerId or status, allowing invalid values to pass."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 131,
+      "rule": "security",
+      "message": "findUserByEmail is called with user input without sanitization, risking SQL injection."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 139,
+      "rule": "security",
+      "message": "Password hash is set to empty string (''), allowing login without a password for created employees."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 140,
+      "rule": "security",
+      "message": "Role is hardcoded to 'EMPLOYEE' without validation, allowing privilege escalation if role is passed in body."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 149,
+      "rule": "security",
+      "message": "managerId is passed directly from user input without validation, allowing invalid manager references."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 152,
+      "rule": "security",
+      "message": "Response includes only id and message, omitting the created employee's full details."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 154,
+      "rule": "security",
+      "message": "Error handling catches all errors but returns generic 'Internal server error', leaking no useful debugging info."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 161,
+      "rule": "security",
+      "message": "Server starts without checking if database initialization succeeded, causing runtime failures."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 164,
+      "rule": "security",
+      "message": "Port is logged to console without validation, risking information leakage."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 169,
+      "rule": "security",
+      "message": "process.exit(1) is called without cleanup, potentially leaving database connections open."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 1,
+      "rule": "security",
+      "message": "Test file imports app from server.ts without validating it is initialized correctly."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 15,
+      "rule": "security",
+      "message": "Test suite does not reset database between runs, causing test pollution."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 22,
+      "rule": "security",
+      "message": "afterAll does not close the test pool, risking resource leaks."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 72,
+      "rule": "security",
+      "message": "beforeAll calls initApp twice, causing duplicate seed data."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 93,
+      "rule": "security",
+      "message": "Test pool is closed in afterAll but may not be initialized if beforeAll fails."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 136,
+      "rule": "security",
+      "message": "Test does not validate that employee creation fails for non-admin users."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 154,
+      "rule": "security",
+      "message": "Test uses Date.now() for unique email but does not clean up the created employee."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 167,
+      "rule": "security",
+      "message": "Test expects 201 status but does not validate the response body structure."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/types.test.ts",
+      "line": 1,
+      "rule": "security",
+      "message": "Test file imports types and schema without validating they match runtime behavior."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/types.test.ts",
+      "line": 190,
+      "rule": "security",
+      "message": "Test expects 8 users but does not validate their roles or data integrity."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/types.test.ts",
+      "line": 194,
+      "rule": "security",
+      "message": "Test expects 8 employees but does not validate their manager relationships."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/types.test.ts",
+      "line": 197,
+      "rule": "security",
+      "message": "Test expects admin user but does not validate their password hash or role."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/types.test.ts",
+      "line": 203,
+      "rule": "security",
+      "message": "Test expects 2 managers but does not validate their manager relationships."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/types.test.ts",
+      "line": 208,
+      "rule": "security",
+      "message": "Test expects 5 employees but does not validate their manager relationships."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/types.test.ts",
+      "line": 216,
+      "rule": "security",
+      "message": "Test expects schema version '1.0.0' but does not validate schema compatibility."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 10,
+      "rule": "security",
+      "message": "User interface includes passwordHash but it is never used in the codebase, risking accidental exposure."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 16,
+      "rule": "security",
+      "message": "Employee interface includes createdAt and updatedAt but they are not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 24,
+      "rule": "security",
+      "message": "Employee interface includes managerId as number | null but it is not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 57,
+      "rule": "security",
+      "message": "LeaveRequest interface includes comment as optional but it is not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 90,
+      "rule": "security",
+      "message": "LoginResponse includes user and employee but they are not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 103,
+      "rule": "security",
+      "message": "CreateEmployeeRequest includes managerId and status as optional but they are not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 115,
+      "rule": "security",
+      "message": "UpdateEmployeeRequest includes all fields as optional but they are not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 124,
+      "rule": "security",
+      "message": "LeaveApplicationRequest includes reason as required but it is not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 129,
+      "rule": "security",
+      "message": "LeaveActionRequest includes comment as required but it is not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 134,
+      "rule": "security",
+      "message": "ErrorResponse includes errors array but it is not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 141,
+      "rule": "security",
+      "message": "PaginatedResponse includes data and pagination but they are not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/types.ts",
+      "line": 152,
+      "rule": "security",
+      "message": "EmployeeListParams includes search and department but they are not validated in the codebase."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 221,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForAdmin') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 227,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForManager1') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 233,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForManager2') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 239,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForEmployee1') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 245,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForEmployee2') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 251,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForEmployee3') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 257,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForEmployee4') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 263,
+      "rule": "security",
+      "message": "SEED_DATA.users includes placeholder password hashes ('$2b$10$exampleHashForEmployee5') instead of real hashes."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/schema.ts",
+      "line": 358,
+      "rule": "security",
+      "message": "SEED_DATA.leaveBalances includes 21 entries but only 7 employees have balances (admin has none)."
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "bcryptjs",
+      "approved": true,
+      "reason": "Required for password hashing"
+    },
+    {
+      "name": "express",
+      "approved": true,
+      "reason": "Required for web server"
+    },
+    {
+      "name": "jsonwebtoken",
+      "approved": true,
+      "reason": "Required for JWT token generation"
+    },
+    {
+      "name": "pg",
+      "approved": true,
+      "reason": "Required for PostgreSQL database access"
+    },
+    {
+      "name": "@types/bcryptjs",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/express",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/jest",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/jsonwebtoken",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/node",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/pg",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "@types/supertest",
+      "approved": true,
+      "reason": "Required for TypeScript type definitions"
+    },
+    {
+      "name": "jest",
+      "approved": true,
+      "reason": "Required for testing"
+    },
+    {
+      "name": "jest-junit",
+      "approved": true,
+      "reason": "Required for test reporting"
+    },
+    {
+      "name": "supertest",
+      "approved": true,
+      "reason": "Required for API testing"
+    },
+    {
+      "name": "ts-jest",
+      "approved": true,
+      "reason": "Required for TypeScript test transformation"
+    },
+    {
+      "name": "ts-node",
+      "approved": true,
+      "reason": "Required for running TypeScript files"
+    }
+  ]
+}

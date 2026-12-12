@@ -1,0 +1,107 @@
+{
+  "verdict": "changes",
+  "issues": [
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 251,
+      "rule": "AC-1",
+      "message": "Seed data uses hardcoded passwords ('admin123', 'manager123', 'employee123') which are weak and predictable; production passwords should be generated securely and not reused across accounts."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 117,
+      "rule": "AC-6",
+      "message": "The employee creation endpoint does not validate the managerId field against existing employees, allowing creation of employees with invalid manager references."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 141,
+      "rule": "AC-6",
+      "message": "Generated passwords for new employees are random but never communicated to the admin, making the created accounts unusable."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 261,
+      "rule": "AC-1",
+      "message": "Password hashes are stored in memory during seeding; the code should use a secure random password generator and not reuse the same password for multiple employees."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/server.ts",
+      "line": 154,
+      "rule": "AC-6",
+      "message": "The status field is not validated against allowed values ('ACTIVE'/'INACTIVE'), allowing invalid status values to be inserted."
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "bcryptjs",
+      "approved": true,
+      "reason": "Required for password hashing"
+    },
+    {
+      "name": "jsonwebtoken",
+      "approved": true,
+      "reason": "Required for JWT token generation"
+    },
+    {
+      "name": "express",
+      "approved": true,
+      "reason": "Required for API server"
+    },
+    {
+      "name": "pg",
+      "approved": true,
+      "reason": "Required for PostgreSQL database access"
+    },
+    {
+      "name": "@types/bcryptjs",
+      "approved": true,
+      "reason": "Type definitions for bcryptjs"
+    },
+    {
+      "name": "@types/jsonwebtoken",
+      "approved": true,
+      "reason": "Type definitions for jsonwebtoken"
+    },
+    {
+      "name": "@types/express",
+      "approved": true,
+      "reason": "Type definitions for express"
+    },
+    {
+      "name": "@types/pg",
+      "approved": true,
+      "reason": "Type definitions for pg"
+    },
+    {
+      "name": "@types/supertest",
+      "approved": true,
+      "reason": "Type definitions for supertest"
+    },
+    {
+      "name": "jest",
+      "approved": true,
+      "reason": "Required for testing"
+    },
+    {
+      "name": "ts-jest",
+      "approved": true,
+      "reason": "Required for TypeScript support in Jest"
+    },
+    {
+      "name": "ts-node",
+      "approved": true,
+      "reason": "Required for running TypeScript files"
+    },
+    {
+      "name": "supertest",
+      "approved": true,
+      "reason": "Required for API testing"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "blocked",
+  "summary": "(no valid builder output)",
+  "files_changed": [],
+  "tests_added": [],
+  "checks_run": [],
+  "notes": "the builder did not return a valid finish",
+  "dependencies_requested": []
+}

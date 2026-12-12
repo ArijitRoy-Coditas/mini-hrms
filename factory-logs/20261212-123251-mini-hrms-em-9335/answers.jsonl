@@ -1,0 +1,4 @@
+{"id": "Q1", "answer": "All fields except manager are required; date format is YYYY-MM-DD", "by": "operator", "at": "2026-12-12T07:06:36.539626Z"}
+{"id": "Q2", "answer": "200 OK with updated leave object in body", "by": "operator", "at": "2026-12-12T07:06:36.889002Z"}
+{"id": "Q3", "answer": "Interval overlap: requested start <= existing end AND requested end >= existing start", "by": "operator", "at": "2026-12-12T07:06:37.284129Z"}
+{"id": "Q4", "answer": "Array of field-specific error objects with field and message keys", "by": "operator", "at": "2026-12-12T07:06:37.612480Z"}
