@@ -6,6 +6,7 @@ export const TABLES = {
   USERS: 'users',
   EMPLOYEES: 'employees',
   LEAVE_REQUESTS: 'leave_requests',
+  LEAVE_BALANCES: 'leave_balances',
 };
 
 // Users table: stores authentication credentials and roles
