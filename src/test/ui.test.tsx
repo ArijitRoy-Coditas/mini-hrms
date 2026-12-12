@@ -750,7 +750,7 @@ describe('Leave Management UI Component', () => {
         ...initialLeaveState,
         showActionModal: true,
         selectedRequest: mockRequest,
-        actionMode: 'approve',
+        actionMode: 'approve' as 'approve' | 'reject' | null,
       };
       const result = closeActionModal(state);
       expect(result.showActionModal).toBe(false);
