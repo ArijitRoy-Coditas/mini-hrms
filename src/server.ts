@@ -40,7 +40,7 @@ async function initializeDatabase(): Promise<void> {
     }
 
     // Seed leave balances (only if empty)
-    const balanceCount = await pool.query(`SELECT COUNT(*) FROM ${TABLES.LEAVE_BALANCES_TABLE.name}`);
+    const balanceCount = await pool.query(`SELECT COUNT(*) FROM ${TABLES.LEAVE_BALANCES}`);
     if (parseInt(balanceCount.rows[0].count, 10) === 0) {
       for (const bal of SEED_DATA.leaveBalances) {
         await pool.query(
