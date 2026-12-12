@@ -322,7 +322,8 @@ export function getEmployeesOnLeaveToday(
 
 export function isAdminDashboardData(data: any): data is AdminDashboardData {
   return (
-    data &&
+    data !== null &&
+    data !== undefined &&
     typeof data.totalActiveEmployees === 'number' &&
     typeof data.employeesOnLeaveToday === 'number'
   );
@@ -330,7 +331,8 @@ export function isAdminDashboardData(data: any): data is AdminDashboardData {
 
 export function isManagerDashboardData(data: any): data is ManagerDashboardData {
   return (
-    data &&
+    data !== null &&
+    data !== undefined &&
     Array.isArray(data.pendingLeaveRequests) &&
     typeof data.totalDirectReports === 'number'
   );
@@ -338,7 +340,8 @@ export function isManagerDashboardData(data: any): data is ManagerDashboardData 
 
 export function isEmployeeDashboardData(data: any): data is EmployeeDashboardData {
   return (
-    data &&
+    data !== null &&
+    data !== undefined &&
     Array.isArray(data.leaveBalances) &&
     Array.isArray(data.recentLeaveRequests)
   );
