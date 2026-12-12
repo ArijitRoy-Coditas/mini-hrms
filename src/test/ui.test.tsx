@@ -557,10 +557,15 @@ describe('Leave Management UI Component', () => {
 
   describe('validateLeaveApplicationForm', () => {
     it('should return no errors for valid leave application', () => {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dayAfter = new Date();
+      dayAfter.setDate(dayAfter.getDate() + 2);
+      const format = (d: Date) => d.toISOString().split('T')[0];
       const errors = validateLeaveApplicationForm({
         type: 'CASUAL',
-        startDate: '2025-02-10',
-        endDate: '2025-02-12',
+        startDate: format(tomorrow),
+        endDate: format(dayAfter),
         reason: 'Personal work',
       });
       expect(errors).toHaveLength(0);
