@@ -443,6 +443,14 @@ export async function rejectLeave(req: AuthRequest, res: Response): Promise<void
       return;
     }
 
+    // Comment is required for rejection
+    if (!body.comment || typeof body.comment !== 'string' || body.comment.trim() === '') {
+      res.status(400).json({
+        errors: [{ field: 'comment', message: 'Comment is required for rejection' }],
+      });
+      return;
+    }
+
     // Reject the leave request (no balance deduction)
     const result = await pool.query(
       `UPDATE ${TABLES.LEAVE_REQUESTS}
