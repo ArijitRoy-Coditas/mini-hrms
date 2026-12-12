@@ -1,16 +1,10 @@
-import { Request, Response, NextFunction } from 'express';
-import { Pool } from 'pg';
+import { Response, NextFunction } from 'express';
 import { AuthRequest, getPool, setPool } from './auth';
 import { TABLES } from './schema';
 import {
   Employee,
   EmployeeStatus,
-  CreateEmployeeRequest,
-  UpdateEmployeeRequest,
   EmployeeListParams,
-  PaginatedResponse,
-  ErrorResponse,
-  UserRole,
 } from './types';
 
 // Employee list response
