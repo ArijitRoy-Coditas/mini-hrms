@@ -93,6 +93,9 @@ app.post('/api/leave/:id/reject', authenticate, authorize('ADMIN', 'MANAGER'), r
 app.post('/api/leave/:id/cancel', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), cancelLeave);
 app.get('/api/leave/pending', authenticate, authorize('ADMIN', 'MANAGER'), getPendingLeaveRequests);
 
+// Employee dashboard
+app.get('/api/employee/dashboard', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), getEmployeeDashboard);
+
 // Protected routes - example: admin-only route
 app.get('/api/admin/dashboard', authenticate, authorize('ADMIN'), (req: AuthRequest, res: Response) => {
   res.json({ message: 'Admin dashboard data', user: req.user });
