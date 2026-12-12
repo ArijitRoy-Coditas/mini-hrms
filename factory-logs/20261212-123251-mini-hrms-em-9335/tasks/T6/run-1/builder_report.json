@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "summary": "Implemented employee leave cancellation API (already existed from T5) and employee dashboard API. Created src/dashboard.ts with getEmployeeDashboard handler returning leave balances and recent leave history. Added GET /api/employee/dashboard route in server.ts. Created src/test/employeeDashboard.test.ts with tests for cancellation (success, 404, 403, 400, 401) and dashboard (success, 401, manager access). All 102 tests pass across 6 test suites.",
+  "files_changed": [
+    "src/dashboard.ts",
+    "src/server.ts",
+    "src/test/employeeDashboard.test.ts"
+  ],
+  "tests_added": [
+    "src/test/employeeDashboard.test.ts"
+  ],
+  "checks_run": [
+    {
+      "command": "test",
+      "exit_code": 0
+    }
+  ],
+  "notes": "Leave cancellation was already implemented in src/leave.ts (cancelLeave function) and route registered in server.ts. The task required adding the employee dashboard API and tests for both cancellation and dashboard data. All existing tests continue to pass.",
+  "dependencies_requested": []
+}

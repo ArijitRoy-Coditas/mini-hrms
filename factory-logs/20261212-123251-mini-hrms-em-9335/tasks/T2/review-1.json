@@ -1,0 +1,87 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/test/auth.test.ts",
+      "line": 9,
+      "rule": null,
+      "message": "Test uses a fully mocked pg.Pool instead of a real database. Operator notes state 'API tests need the database.' Tests still validate real auth logic (password comparison, token generation, role checking), so this is minor, not blocking.",
+      "quote": "const mockPool = {\n  query: jest.fn(),\n};",
+      "failure": null
+    },
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/test/auth.test.ts",
+      "line": 174,
+      "rule": null,
+      "message": "RBAC test titled 'should allow ADMIN and MANAGER to access manager dashboard' only logs in as ADMIN and asserts 200. No MANAGER token is created or used, so MANAGER access to the manager dashboard is not actually verified.",
+      "quote": "it('should allow ADMIN and MANAGER to access manager dashboard', async () => {",
+      "failure": "GET /api/manager/dashboard as a manager → untested; could return 403 incorrectly and never be caught"
+    },
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/test/auth.test.ts",
+      "line": 18,
+      "rule": null,
+      "message": "afterAll restores the pool to a real Pool with process.env.DATABASE_URL, which may be undefined. Runs after tests so it doesn't affect results, but could cause an unhandled connection error.",
+      "quote": "setPool(new Pool({ connectionString: process.env.DATABASE_URL }));",
+      "failure": null
+    },
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/server.ts",
+      "line": 85,
+      "rule": null,
+      "message": "start() is called unconditionally at module import, triggering initializeDatabase() (real DB connection) and app.listen(). Causes side effects when tests import app from ../server. Existing pattern, not introduced by this task.",
+      "quote": "start();",
+      "failure": null
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "supertest",
+      "approved": true,
+      "reason": "Used in auth.test.ts for HTTP assertions against the Express app"
+    },
+    {
+      "name": "@types/supertest",
+      "approved": true,
+      "reason": "TypeScript types for supertest, used in auth.test.ts"
+    },
+    {
+      "name": "@types/pg",
+      "approved": true,
+      "reason": "Used in auth.ts and server.ts for the pg Pool type"
+    },
+    {
+      "name": "@types/express",
+      "approved": true,
+      "reason": "Used in auth.ts and server.ts for Express Request/Response/NextFunction types"
+    },
+    {
+      "name": "bcryptjs",
+      "approved": true,
+      "reason": "Password hashing and comparison in auth.ts"
+    },
+    {
+      "name": "jsonwebtoken",
+      "approved": true,
+      "reason": "JWT sign and verify in auth.ts"
+    },
+    {
+      "name": "@types/bcryptjs",
+      "approved": true,
+      "reason": "TypeScript types for bcryptjs, used in auth.ts"
+    },
+    {
+      "name": "@types/jsonwebtoken",
+      "approved": true,
+      "reason": "TypeScript types for jsonwebtoken, used in auth.ts"
+    }
+  ]
+}

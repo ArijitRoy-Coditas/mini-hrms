@@ -1,0 +1,16 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/seeder.ts",
+      "line": 47,
+      "rule": null,
+      "message": "Leave balance insert claims idempotency via ON CONFLICT DO NOTHING, but the leave_balances table has no unique constraint on (employee_id, type) — only a primary key on auto-generated id. Re-running the seeder will duplicate leave balance rows. The file header (line 7) also claims 'Safe to run multiple times', which is incorrect for leave balances. Fix: either add a unique constraint on (employee_id, type) in the schema and use ON CONFLICT (employee_id, type) DO NOTHING, or check for existing balances before inserting, or remove the idempotency claim for leave balances.",
+      "quote": "// Seed leave balances (idempotent: ON CONFLICT DO NOTHING)",
+      "failure": "Running seedDatabase() twice → duplicate leave_balances rows for every employee/type combination instead of being idempotent."
+    }
+  ],
+  "dependency_decisions": []
+}

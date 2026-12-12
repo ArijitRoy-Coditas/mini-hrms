@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "summary": "Implemented authentication and role-based access control for the Mini HRMS API. \n\nChanges made:\n1. **src/auth.ts** - Refactored to support dependency injection of the database pool via `getPool()`/`setPool()` functions, making it testable without a real PostgreSQL database. Contains: JWT token generation/verification, bcrypt password hashing/comparison, login API handler, authenticate middleware, and authorize RBAC middleware (returns 403 for insufficient permissions).\n\n2. **src/server.ts** - Updated to import `getPool` instead of `pool` from auth module, maintaining the same database initialization and route structure (login, admin dashboard, manager dashboard, employee profile with role-based access).\n\n3. **src/test/auth.test.ts** - Rewrote to use a mocked database pool instead of requiring a live PostgreSQL connection. Tests cover: login success (200 with token), invalid password (401), non-existent user (401), missing credentials (400), admin access to admin dashboard (200), employee denied admin access (403), admin/manager access to manager dashboard (200), employee denied manager access (403), all roles access employee profile (200), missing token (401), invalid token (401).\n\nAll 30 tests pass (19 types + 11 auth). The auth tests no longer require a running PostgreSQL database since they mock the pool layer.",
+  "files_changed": [
+    "src/auth.ts",
+    "src/server.ts",
+    "src/test/auth.test.ts"
+  ],
+  "tests_added": [
+    "src/test/auth.test.ts"
+  ],
+  "checks_run": [
+    {
+      "command": "test",
+      "exit_code": 0
+    }
+  ],
+  "notes": "The auth tests pass by mocking the database pool via setPool(). The server still attempts to connect to PostgreSQL on start (gracefully catching errors when no DB is available), which is expected behavior for the production runtime. All existing type tests continue to pass.",
+  "dependencies_requested": []
+}

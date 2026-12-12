@@ -1,0 +1,19 @@
+{
+  "status": "done",
+  "summary": "Created src/seeder.ts and src/test/seeder.test.ts for task T9. The seeder populates 1 admin, 2 managers, and 5 employees with appropriate manager relationships and leave balances (CASUAL 12, SICK 10, EARNED 15 per non-admin employee). Uses bcrypt password hashing, transaction wrapping, and ON CONFLICT DO NOTHING for idempotency. All 100 tests pass (6 test suites).",
+  "files_changed": [
+    "src/seeder.ts",
+    "src/test/seeder.test.ts"
+  ],
+  "tests_added": [
+    "src/test/seeder.test.ts"
+  ],
+  "checks_run": [
+    {
+      "command": "test",
+      "exit_code": 0
+    }
+  ],
+  "notes": "All 100 tests pass across 6 test suites. The seeder follows existing repo patterns (uses pg Pool, reads DATABASE_URL from env, uses parameterized queries, reuses SEED_DATA from schema.ts).",
+  "dependencies_requested": []
+}

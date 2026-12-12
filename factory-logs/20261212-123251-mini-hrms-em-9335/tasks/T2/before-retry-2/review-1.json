@@ -1,0 +1,117 @@
+{
+  "verdict": "changes",
+  "issues": [
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 255,
+      "rule": "AC-1",
+      "message": "Password reuse vulnerability: same password hash is used for all managers and all employees in seed data, making the system vulnerable to credential compromise across multiple accounts."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 34,
+      "rule": "AC-1",
+      "message": "Test uses hardcoded password 'admin123' but seed data in auth.ts uses randomly generated passwords, causing test login to fail."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 87,
+      "rule": "AC-1",
+      "message": "Test uses hardcoded password 'manager123' but seed data uses randomly generated passwords, causing test login to fail."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/test/auth.test.ts",
+      "line": 92,
+      "rule": "AC-1",
+      "message": "Test uses hardcoded password 'employee123' but seed data uses randomly generated passwords, causing test login to fail."
+    },
+    {
+      "severity": "blocking",
+      "file": "src/auth.ts",
+      "line": 240,
+      "rule": "AC-1",
+      "message": "generateSecurePassword uses Math.random() which is not cryptographically secure; should use crypto.randomBytes instead."
+    }
+  ],
+  "dependency_decisions": [
+    {
+      "name": "bcryptjs",
+      "approved": true,
+      "reason": "Required for secure password hashing"
+    },
+    {
+      "name": "jsonwebtoken",
+      "approved": true,
+      "reason": "Required for JWT token generation and verification"
+    },
+    {
+      "name": "@types/bcryptjs",
+      "approved": true,
+      "reason": "TypeScript types for bcryptjs"
+    },
+    {
+      "name": "@types/jsonwebtoken",
+      "approved": true,
+      "reason": "TypeScript types for jsonwebtoken"
+    },
+    {
+      "name": "@types/express",
+      "approved": true,
+      "reason": "TypeScript types for Express framework"
+    },
+    {
+      "name": "@types/node",
+      "approved": true,
+      "reason": "TypeScript types for Node.js"
+    },
+    {
+      "name": "@types/pg",
+      "approved": true,
+      "reason": "TypeScript types for PostgreSQL client"
+    },
+    {
+      "name": "@types/supertest",
+      "approved": true,
+      "reason": "TypeScript types for supertest HTTP testing"
+    },
+    {
+      "name": "jest",
+      "approved": true,
+      "reason": "Test runner"
+    },
+    {
+      "name": "jest-junit",
+      "approved": true,
+      "reason": "Jest reporter for JUnit XML output"
+    },
+    {
+      "name": "supertest",
+      "approved": true,
+      "reason": "HTTP testing library"
+    },
+    {
+      "name": "ts-jest",
+      "approved": true,
+      "reason": "Jest transformer for TypeScript"
+    },
+    {
+      "name": "ts-node",
+      "approved": true,
+      "reason": "TypeScript execution environment"
+    },
+    {
+      "name": "express",
+      "approved": true,
+      "reason": "Web framework for API server"
+    },
+    {
+      "name": "pg",
+      "approved": true,
+      "reason": "PostgreSQL client"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/leave.ts",
+      "line": 380,
+      "rule": null,
+      "message": "approveLeave deducts leave balance without verifying remaining balance is sufficient at approval time. If another leave was approved between application and approval (race condition), remaining could go negative. Add a sufficiency check before deducting.",
+      "quote": "await pool.query(\n  `UPDATE ${TABLES.LEAVE_BALANCES}\n   SET used = used + $1, remaining = remaining - $1, updated_at = CURRENT_TIMESTAMP\n   WHERE employee_id = $2 AND type = $3`,\n  [daysApproved, leave.employee_id, leave.type]\n);",
+      "failure": "Two PENDING leave requests for the same employee each within remaining balance are both approved concurrently → remaining balance goes negative."
+    },
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/test/leaveWorkflow.test.ts",
+      "line": 297,
+      "rule": null,
+      "message": "The test 'should not deduct balance on rejection' does not actually assert that no balance update query was called. It only checks the response status. Add an assertion on mockPool.query call count or verify no UPDATE to leave_balances occurred.",
+      "quote": "it('should not deduct balance on rejection', async () => {",
+      "failure": "A regression that deducts balance on rejection would not be caught by this test."
+    },
+    {
+      "severity": "minor",
+      "priority": "P1",
+      "file": "src/test/leaveWorkflow.test.ts",
+      "line": 237,
+      "rule": null,
+      "message": "No test covers a manager attempting to reject a leave request belonging to another manager's direct report (expecting 403). The implementation has the check but it is untested for rejection.",
+      "quote": "describe('POST /api/leave/:id/reject - Reject leave request', () => {",
+      "failure": "POST /api/leave/99/reject as manager1 when leave 99 has manager_id=3 → 200 instead of expected 403 (if the check were ever removed or broken)."
+    }
+  ],
+  "dependency_decisions": []
+}

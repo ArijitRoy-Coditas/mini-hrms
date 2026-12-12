@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "summary": "Implemented employee CRUD with deactivate functionality for the Mini HRMS API.\n\n## Changes Made\n\n### 1. `src/employees.ts` (new file)\nEmployee management module with the following APIs:\n- **GET /api/employees** - List employees with search (by name), filter (by department), and pagination. Role-based: employees see only their own data; admins/managers see all.\n- **GET /api/employees/:id** - View a single employee. Employees can only view their own profile.\n- **POST /api/employees** - Create a new employee (ADMIN only). Validates required fields, email uniqueness, and manager existence.\n- **PUT /api/employees/:id** - Update an employee (ADMIN only). Validates email uniqueness and manager existence.\n- **DELETE /api/employees/:id** - Deactivate an employee (ADMIN only, sets status to INACTIVE, no hard delete). Returns 400 if already inactive.\n- **requireAdmin middleware** - Ensures only ADMIN role can access create/update/deactivate routes.\n\nAll responses follow the established error format: array of field-specific error objects with `field` and `message` keys.\n\n### 2. `src/server.ts` (modified)\n- Registered employee management routes with appropriate role-based access control\n- Guarded `start()` with `require.main === module` to prevent port conflicts when imported in tests\n\n### 3. `src/test/employees.test.ts` (new file)\nComprehensive test suite covering:\n- **Admin operations**: list, view, create, update, deactivate employees\n- **Employee access restrictions**: employees can only view their own data, denied access to create/update/deactivate (403)\n- **Manager access restrictions**: denied access to create/deactivate (403)\n- **Validation**: missing required fields, duplicate email, already inactive employee\n- **Error handling**: 404 for non-existent employees, 401 for missing tokens\n\n## Test Results\nAll 53 tests pass across 3 test suites (types, auth, employees).",
+  "files_changed": [
+    "src/employees.ts",
+    "src/server.ts",
+    "src/test/employees.test.ts"
+  ],
+  "tests_added": [
+    "src/test/employees.test.ts"
+  ],
+  "checks_run": [
+    {
+      "command": "test",
+      "exit_code": 0
+    }
+  ],
+  "notes": "All tests pass. The implementation follows existing repo patterns: Express route handlers, parameterized pg queries, role-based access control via authenticate/authorize middleware, and the established error response format (array of field-specific error objects).",
+  "dependencies_requested": []
+}
