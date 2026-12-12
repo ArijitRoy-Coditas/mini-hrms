@@ -44,7 +44,7 @@ async function initializeDatabase(): Promise<void> {
     if (parseInt(balanceCount.rows[0].count, 10) === 0) {
       for (const bal of SEED_DATA.leaveBalances) {
         await pool.query(
-          `INSERT INTO ${TABLES.LEAVE_BALANCES_TABLE.name} (employee_id, type, total, used, remaining) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING`,
+          `INSERT INTO ${TABLES.LEAVE_BALANCES} (employee_id, type, total, used, remaining) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING`,
           [bal.employeeId, bal.type, bal.total, bal.used, bal.remaining]
         );
       }
