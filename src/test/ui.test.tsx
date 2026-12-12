@@ -19,8 +19,6 @@ import {
   setSearchTerm,
   setDepartmentFilter,
   updateEmployeeField,
-  setEmployeeLoading,
-  setEmployeeError,
   setEmployees,
   selectEmployee,
   openAddForm,
