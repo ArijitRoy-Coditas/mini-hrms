@@ -89,7 +89,7 @@ app.get('/api/employee/profile', authenticate, authorize('ADMIN', 'MANAGER', 'EM
   res.json({ message: 'Employee profile data', user: req.user });
 });
 
-// Start server
+// Start server only when run directly (not when imported for testing)
 async function start(): Promise<void> {
   await initializeDatabase();
   app.listen(PORT, () => {
@@ -97,6 +97,8 @@ async function start(): Promise<void> {
   });
 }
 
-start();
+if (require.main === module) {
+  start();
+}
 
 export { app };
