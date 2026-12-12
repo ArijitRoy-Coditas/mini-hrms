@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="19" failures="1" errors="0" time="1.219">
+  <testsuite name="Types" errors="0" failures="1" skipped="0" timestamp="2026-12-12T07:35:55" time="0.967" tests="19">
+    <testcase classname="Types User roles should define valid user roles" name="Types User roles should define valid user roles" time="0.002">
+    </testcase>
+    <testcase classname="Types Employee interface should have correct structure" name="Types Employee interface should have correct structure" time="0">
+    </testcase>
+    <testcase classname="Types Leave request interface should have correct structure" name="Types Leave request interface should have correct structure" time="0">
+    </testcase>
+    <testcase classname="Types Leave types should define valid leave types" name="Types Leave types should define valid leave types" time="0.001">
+    </testcase>
+    <testcase classname="Types Leave status should define valid leave statuses" name="Types Leave status should define valid leave statuses" time="0">
+    </testcase>
+    <testcase classname="Types Create employee request should have correct structure" name="Types Create employee request should have correct structure" time="0">
+    </testcase>
+    <testcase classname="Types Leave application request should have correct structure" name="Types Leave application request should have correct structure" time="0">
+    </testcase>
+    <testcase classname="Types Error response should have correct structure" name="Types Error response should have correct structure" time="0">
+    </testcase>
+    <testcase classname="Types Paginated response should have correct structure" name="Types Paginated response should have correct structure" time="0">
+    </testcase>
+    <testcase classname="Schema Tables should define all required tables" name="Schema Tables should define all required tables" time="0.001">
+    </testcase>
+    <testcase classname="Schema Users table should have correct columns" name="Schema Users table should have correct columns" time="0">
+    </testcase>
+    <testcase classname="Schema Employees table should have correct columns" name="Schema Employees table should have correct columns" time="0">
+    </testcase>
+    <testcase classname="Schema Leave requests table should have correct columns" name="Schema Leave requests table should have correct columns" time="0.002">
+      <failure>Error: expect(received).toHaveLength(expected)
+
+Expected length: 10
+Received length: 11
+Received array:  [{&quot;constraints&quot;: {&quot;notNull&quot;: true, &quot;primaryKey&quot;: true}, &quot;name&quot;: &quot;id&quot;, &quot;type&quot;: &quot;SERIAL&quot;}, {&quot;constraints&quot;: {&quot;notNull&quot;: true, &quot;references&quot;: {&quot;column&quot;: &quot;id&quot;, &quot;table&quot;: &quot;employees&quot;}}, &quot;name&quot;: &quot;employee_id&quot;, &quot;type&quot;: &quot;INTEGER&quot;}, {&quot;constraints&quot;: {&quot;notNull&quot;: true, &quot;references&quot;: {&quot;column&quot;: &quot;id&quot;, &quot;table&quot;: &quot;employees&quot;}}, &quot;name&quot;: &quot;manager_id&quot;, &quot;type&quot;: &quot;INTEGER&quot;}, {&quot;constraints&quot;: {&quot;notNull&quot;: true}, &quot;name&quot;: &quot;type&quot;, &quot;type&quot;: &quot;VARCHAR(50)&quot;}, {&quot;constraints&quot;: {&quot;notNull&quot;: true}, &quot;name&quot;: &quot;start_date&quot;, &quot;type&quot;: &quot;DATE&quot;}, {&quot;constraints&quot;: {&quot;notNull&quot;: true}, &quot;name&quot;: &quot;end_date&quot;, &quot;type&quot;: &quot;DATE&quot;}, {&quot;constraints&quot;: {&quot;notNull&quot;: true}, &quot;name&quot;: &quot;reason&quot;, &quot;type&quot;: &quot;TEXT&quot;}, {&quot;constraints&quot;: {&quot;defaultValue&quot;: &quot;&apos;PENDING&apos;&quot;, &quot;notNull&quot;: true}, &quot;name&quot;: &quot;status&quot;, &quot;type&quot;: &quot;VARCHAR(50)&quot;}, {&quot;constraints&quot;: {&quot;notNull&quot;: false}, &quot;name&quot;: &quot;comment&quot;, &quot;type&quot;: &quot;TEXT&quot;}, {&quot;constraints&quot;: {&quot;defaultValue&quot;: &quot;CURRENT_TIMESTAMP&quot;, &quot;notNull&quot;: true}, &quot;name&quot;: &quot;created_at&quot;, &quot;type&quot;: &quot;TIMESTAMP WITH TIME ZONE&quot;}, …]
+    at Object.&lt;anonymous&gt; (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/src/test/types.test.ts:180:44)
+    at Promise.then.completed (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/run.js:121:9)
+    at _runTestsForDescribeBlock (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/run.js:121:9)
+    at run (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/home/coditas/Documents/Token_Burner_Software_Factory/.factory/contest/workspace/20261212-123251-mini-hrms-em-9335/wt/T1/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="Schema Seed data should have correct number of users" name="Schema Seed data should have correct number of users" time="0">
+    </testcase>
+    <testcase classname="Schema Seed data should have correct number of employees" name="Schema Seed data should have correct number of employees" time="0">
+    </testcase>
+    <testcase classname="Schema Seed data should have admin user" name="Schema Seed data should have admin user" time="0">
+    </testcase>
+    <testcase classname="Schema Seed data should have managers" name="Schema Seed data should have managers" time="0.001">
+    </testcase>
+    <testcase classname="Schema Seed data should have employees" name="Schema Seed data should have employees" time="0">
+    </testcase>
+    <testcase classname="Schema Schema version should be defined" name="Schema Schema version should be defined" time="0">
+    </testcase>
+  </testsuite>
+</testsuites>

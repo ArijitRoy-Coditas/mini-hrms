@@ -177,7 +177,7 @@ describe('Schema', () => {
   describe('Leave requests table', () => {
     it('should have correct columns', () => {
       expect(LEAVE_REQUESTS_TABLE.name).toBe('leave_requests');
-      expect(LEAVE_REQUESTS_TABLE.columns).toHaveLength(10);
+      expect(LEAVE_REQUESTS_TABLE.columns).toHaveLength(11);
       
       const statusColumn = LEAVE_REQUESTS_TABLE.columns.find(c => c.name === 'status');
       expect(statusColumn?.constraints.notNull).toBe(true);
