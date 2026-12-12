@@ -130,8 +130,7 @@ describe('Leave validation logic', () => {
         const yesterdayStr = yesterday.toISOString().split('T')[0];
 
         const errors = validateLeaveApplication(
-          { type: 'CASUAL', startDate: yesterdayStr, endDate: '2025-01-12', reason: 'Vacation' },
-          employeeId
+          { type: 'CASUAL', startDate: yesterdayStr, endDate: '2025-01-12', reason: 'Vacation' }
         );
         expect(errors).toContainEqual({
           field: 'startDate',
