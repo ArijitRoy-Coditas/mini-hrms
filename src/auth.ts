@@ -10,9 +10,21 @@ const JWT_SECRET = process.env.JWT_SECRET || 'mini-hrms-secret-key-change-in-pro
 const JWT_EXPIRES_IN = '24h';
 
 // Database pool - reads DATABASE_URL from environment
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
+// Can be overridden for testing via setPool()
+let dbPool: Pool | null = null;
+
+export function getPool(): Pool {
+  if (!dbPool) {
+    dbPool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+    });
+  }
+  return dbPool;
+}
+
+export function setPool(pool: Pool): void {
+  dbPool = pool;
+}
 
 // Authenticated request with user attached
 export interface AuthRequest extends Request {
