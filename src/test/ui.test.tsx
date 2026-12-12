@@ -523,8 +523,7 @@ describe('Leave Management UI Component', () => {
     startDate: '2025-02-10',
     endDate: '2025-02-12',
     reason: 'Personal work',
-    status: 'PENDING',
-    comment: null,
+    status: 'PENDING' as LeaveStatus,
     createdAt: '2025-02-01T00:00:00Z',
     updatedAt: '2025-02-01T00:00:00Z',
   };
