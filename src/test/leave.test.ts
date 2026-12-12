@@ -15,8 +15,7 @@ describe('Leave validation logic', () => {
 
       it('should return errors for invalid type', () => {
         const errors = validateLeaveApplication(
-          { type: 'UNPAID', startDate: '2025-01-10', endDate: '2025-01-12', reason: 'Vacation' },
-          employeeId
+          { type: 'UNPAID', startDate: '2025-01-10', endDate: '2025-01-12', reason: 'Vacation' }
         );
         expect(errors).toContainEqual({
           field: 'type',
