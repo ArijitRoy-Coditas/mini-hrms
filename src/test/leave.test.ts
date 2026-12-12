@@ -189,8 +189,7 @@ describe('Leave validation logic', () => {
         const tomorrowStr = tomorrow.toISOString().split('T')[0];
 
         const errors = validateLeaveApplication(
-          { type: 'EARNED', startDate: tomorrowStr, endDate: tomorrowStr, reason: 'Planned vacation' },
-          employeeId
+          { type: 'EARNED', startDate: tomorrowStr, endDate: tomorrowStr, reason: 'Planned vacation' }
         );
         expect(errors).toHaveLength(0);
       });
