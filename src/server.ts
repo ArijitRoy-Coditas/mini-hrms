@@ -2,6 +2,14 @@ import express, { Response } from 'express';
 import { Pool } from 'pg';
 import { MIGRATIONS, SEED_DATA, TABLES } from './schema';
 import { login, authenticate, authorize, AuthRequest, getPool } from './auth';
+import {
+  listEmployees,
+  getEmployee,
+  createEmployee,
+  updateEmployee,
+  deactivateEmployee,
+  requireAdmin,
+} from './employees';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -59,6 +67,13 @@ async function initializeDatabase(): Promise<void> {
 // Public login route
 app.post('/api/login', login);
 
+// Employee management routes (ADMIN only)
+app.get('/api/employees', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), listEmployees);
+app.get('/api/employees/:id', authenticate, authorize('ADMIN', 'MANAGER', 'EMPLOYEE'), getEmployee);
+app.post('/api/employees', authenticate, requireAdmin, createEmployee);
+app.put('/api/employees/:id', authenticate, requireAdmin, updateEmployee);
+app.delete('/api/employees/:id', authenticate, requireAdmin, deactivateEmployee);
+
 // Protected routes - example: admin-only route
 app.get('/api/admin/dashboard', authenticate, authorize('ADMIN'), (req: AuthRequest, res: Response) => {
   res.json({ message: 'Admin dashboard data', user: req.user });
@@ -74,7 +89,7 @@ app.get('/api/employee/profile', authenticate, authorize('ADMIN', 'MANAGER', 'EM
   res.json({ message: 'Employee profile data', user: req.user });
 });
 
-// Start server
+// Start server only when run directly (not when imported for testing)
 async function start(): Promise<void> {
   await initializeDatabase();
   app.listen(PORT, () => {
@@ -82,6 +97,8 @@ async function start(): Promise<void> {
   });
 }
 
-start();
+if (require.main === module) {
+  start();
+}
 
 export { app };
