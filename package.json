@@ -30,6 +30,7 @@
     "@types/supertest": "^6.0.3",
     "bcryptjs": "^2.4.3",
     "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
     "pg": "^8.11.5",
     "supertest": "^7.3.2"
   }
