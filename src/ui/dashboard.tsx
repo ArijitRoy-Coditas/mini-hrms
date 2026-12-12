@@ -5,7 +5,6 @@ import {
   Employee,
   LeaveBalance,
   LeaveRequest,
-  LeaveStatus,
   AdminDashboardData,
   ManagerDashboardData,
   EmployeeDashboardData,
