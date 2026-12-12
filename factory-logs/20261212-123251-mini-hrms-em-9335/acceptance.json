@@ -1,0 +1,151 @@
+{
+  "criteria": [
+    {
+      "id": "AC-1",
+      "statement": "An admin can create a new employee with valid details, and the employee can log in with their email and password",
+      "type": "api",
+      "source_quote": "Admin creates an employee, and that employee can log in.",
+      "how_to_verify": "Admin calls the employee creation API with valid data, then the new employee calls the login API with their credentials and receives a successful response"
+    },
+    {
+      "id": "AC-2",
+      "statement": "An employee can apply for 3 days of Casual leave, and the manager sees it as pending in their dashboard",
+      "type": "api",
+      "source_quote": "An employee applies for 3 days of Casual leave, and the manager sees it as pending.",
+      "how_to_verify": "Employee calls the leave application API for 3 Casual days, then manager calls their dashboard API and verifies the request appears with status PENDING"
+    },
+    {
+      "id": "AC-3",
+      "statement": "When a manager approves a leave request, the employee's Casual leave balance decreases from 12 to 9",
+      "type": "logic",
+      "source_quote": "The manager approves it, and the employee's Casual balance goes from 12 to 9.",
+      "how_to_verify": "Before approval, employee’s Casual balance is 12; after manager calls the approval API, employee’s balance is verified as 9"
+    },
+    {
+      "id": "AC-4",
+      "statement": "Applying for leave beyond the remaining balance fails with a clear error message",
+      "type": "logic",
+      "source_quote": "Applying for leave beyond the remaining balance fails with a clear error.",
+      "how_to_verify": "Employee with insufficient balance calls the leave application API and receives an error response with a descriptive message indicating insufficient balance"
+    },
+    {
+      "id": "AC-5",
+      "statement": "Applying for leave with dates that overlap an approved leave fails with a clear error",
+      "type": "logic",
+      "source_quote": "Applying for dates that overlap an approved leave fails.",
+      "how_to_verify": "Employee with an existing approved leave calls the leave application API for overlapping dates and receives an error response with a descriptive message indicating overlap"
+    },
+    {
+      "id": "AC-6",
+      "statement": "An employee calling another employee's profile API receives a 403 Forbidden response",
+      "type": "api",
+      "source_quote": "An employee calling another employee's profile API gets a 403.",
+      "how_to_verify": "Employee calls the employee profile API for a different employee and verifies the response status is 403"
+    },
+    {
+      "id": "AC-7",
+      "statement": "A rejected leave shows the manager's comment to the employee in the leave details",
+      "type": "api",
+      "source_quote": "A rejected leave shows the manager's comment to the employee.",
+      "how_to_verify": "Manager rejects a leave request with a comment, then the employee calls the leave details API and verifies the comment is visible"
+    },
+    {
+      "id": "AC-8",
+      "statement": "An employee can cancel a pending leave request, and the request status updates to CANCELLED",
+      "type": "api",
+      "source_quote": "The employee can CANCEL a request while it is still PENDING.",
+      "how_to_verify": "Employee calls the cancel leave API for a PENDING request and verifies the status becomes CANCELLED"
+    },
+    {
+      "id": "AC-9",
+      "statement": "An admin can deactivate an employee, and the employee's status changes to INACTIVE without hard deletion",
+      "type": "api",
+      "source_quote": "Add, edit, view, and deactivate an employee. No hard delete.",
+      "how_to_verify": "Admin calls the deactivate employee API, then verifies the employee record still exists in the database with status INACTIVE and cannot log in"
+    },
+    {
+      "id": "AC-10",
+      "statement": "The leave application API rejects requests where the end date is before the start date",
+      "type": "logic",
+      "source_quote": "the end date is before the start date",
+      "how_to_verify": "Employee calls the leave application API with end date before start date and receives an error response"
+    },
+    {
+      "id": "AC-11",
+      "statement": "The leave application API rejects requests with dates in the past",
+      "type": "logic",
+      "source_quote": "the dates are in the past",
+      "how_to_verify": "Employee calls the leave application API with past dates and receives an error response"
+    },
+    {
+      "id": "AC-12",
+      "statement": "The leave application API rejects requests that overlap with an existing pending or approved leave",
+      "type": "logic",
+      "source_quote": "it overlaps with an existing pending or approved leave",
+      "how_to_verify": "Employee calls the leave application API for dates overlapping an existing pending or approved leave and receives an error response"
+    },
+    {
+      "id": "AC-13",
+      "statement": "The employee dashboard shows remaining balance per leave type",
+      "type": "ui",
+      "source_quote": "Employee: remaining balance per leave type, plus their recent requests.",
+      "how_to_verify": "Employee logs in and views the dashboard page, verifying that Casual (12), Sick (10), and Earned (15) balances are displayed"
+    },
+    {
+      "id": "AC-14",
+      "statement": "The manager dashboard shows pending leave requests from their direct reports",
+      "type": "ui",
+      "source_quote": "Manager: pending requests from their team.",
+      "how_to_verify": "Manager logs in and views the dashboard page, verifying pending leave requests for their direct reports are listed"
+    },
+    {
+      "id": "AC-15",
+      "statement": "The admin dashboard shows total active employees and employees on leave today",
+      "type": "ui",
+      "source_quote": "Admin: total active employees, plus employees on leave today.",
+      "how_to_verify": "Admin logs in and views the dashboard page, verifying counts for active employees and employees on leave today are displayed"
+    },
+    {
+      "id": "AC-16",
+      "statement": "The employee list API supports search by name and filter by department",
+      "type": "api",
+      "source_quote": "List employees with search by name and filter by department.",
+      "how_to_verify": "Admin calls the employee list API with name search and department filter parameters and verifies filtered results are returned"
+    },
+    {
+      "id": "AC-17",
+      "statement": "The leave application API requires a reason field and rejects empty or blank reasons",
+      "type": "api",
+      "source_quote": "An employee applies for leave with type, start date, end date, and reason.",
+      "how_to_verify": "Employee calls the leave application API with an empty reason and receives a validation error response"
+    },
+    {
+      "id": "AC-18",
+      "statement": "The manager rejection API requires a comment and rejects rejections without a comment",
+      "type": "api",
+      "source_quote": "The manager can APPROVE or REJECT it, and a comment is required when rejecting.",
+      "how_to_verify": "Manager calls the rejection API without a comment and receives a validation error response"
+    },
+    {
+      "id": "AC-19",
+      "statement": "The system is seeded with 1 admin, 2 managers, and 5 employees",
+      "type": "non_functional",
+      "source_quote": "Seed it with 1 admin, 2 managers, and 5 employees.",
+      "how_to_verify": "Query the database after setup and verify exactly 1 ADMIN, 2 MANAGER, and 5 EMPLOYEE roles exist"
+    },
+    {
+      "id": "AC-20",
+      "statement": "Unit tests exist for leave rules: balance, overlap, and dates",
+      "type": "non_functional",
+      "source_quote": "Unit tests for the leave rules: balance, overlap, and dates.",
+      "how_to_verify": "Run the unit test suite and verify tests cover insufficient balance, date overlap, and invalid date scenarios with passing results"
+    },
+    {
+      "id": "AC-0",
+      "statement": "Existing behaviour and existing tests keep working",
+      "type": "non_functional",
+      "source_quote": null,
+      "how_to_verify": "the ratchet enforces that every baseline-passing test still passes"
+    }
+  ]
+}
