@@ -4,8 +4,6 @@ import { hashPassword, setPool } from '../auth';
 import { Pool } from 'pg';
 
 // Mock database pool for testing without a real PostgreSQL instance
-const mockEmployees: Map<number, any> = new Map();
-
 const mockPool = {
   query: jest.fn(),
 };
