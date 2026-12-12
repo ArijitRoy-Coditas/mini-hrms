@@ -76,7 +76,7 @@ export const initialEmployeeListState: EmployeeListState = {
 // Returns array of field-specific error objects
 export function validateEmployeeForm(
   formData: EmployeeFormData,
-  mode: 'add' | 'edit' = 'add'
+  _mode: 'add' | 'edit' = 'add'
 ): EmployeeFieldError[] {
   const errors: EmployeeFieldError[] = [];
 
